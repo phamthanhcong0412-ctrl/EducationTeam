@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   ChevronRight,
+  Download,
   KeyRound,
   LogIn,
   LogOut,
@@ -557,6 +558,26 @@ export function ProfileScreen() {
             )}
           </div>
         )}
+      </section>
+
+      {/* Direct iOS Source Download */}
+      <section className="bg-white dark:bg-[#1A2035] border border-[#202640]/8 dark:border-white/10 rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="font-display font-bold text-base text-[#202640] dark:text-[#F3F5FD]">
+            Mã nguồn iOS Native (UIKit + XIB)
+          </h2>
+          <p className="text-xs text-[#687089] dark:text-[#A5AEC8] mt-0.5">
+            Tải toàn bộ thư mục ios/EducationApp dạng .zip (để build ra file .app.zip cho Appetize.io trên Xcode/macOS).
+          </p>
+        </div>
+        <a
+          href="/EducationApp-iOS.zip"
+          download="EducationApp-iOS.zip"
+          className="min-h-[46px] px-5 rounded-2xl bg-[#4F63E6] hover:bg-[#4254D4] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+        >
+          <Download size={17} />
+          <span>Tải EducationApp-iOS.zip</span>
+        </a>
       </section>
 
       {showParentalGate && (

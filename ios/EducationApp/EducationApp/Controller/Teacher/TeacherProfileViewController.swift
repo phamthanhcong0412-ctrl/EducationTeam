@@ -103,7 +103,7 @@ final class TeacherProfileViewController: BaseViewController, UITableViewDataSou
             config.text = course.title
             config.secondaryText = "Lớp \(course.gradeId) · \(course.description)"
             config.textProperties.color = AppColor.shared.textPrimary
-            config.secondaryProperties.color = AppColor.shared.textSecondary
+            config.secondaryTextProperties.color = AppColor.shared.textSecondary
             cell.contentConfiguration = config
             cell.backgroundColor = AppColor.shared.surface
             cell.accessoryType = .disclosureIndicator
