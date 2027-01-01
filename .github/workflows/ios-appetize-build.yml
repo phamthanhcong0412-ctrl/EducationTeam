@@ -1,0 +1,46 @@
+name: Build iOS Simulator (.app) for Appetize
+
+on:
+  push:
+    paths:
+      - 'ios/EducationApp/**'
+      - '.github/workflows/ios-appetize-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build-simulator:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios/EducationApp
+        run: xcodegen generate
+
+      - name: Build iOS Simulator .app bundle
+        working-directory: ios/EducationApp
+        run: |
+          xcodebuild \
+            -project EducationApp.xcodeproj \
+            -scheme EducationApp \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Zip EducationApp.app for Appetize.io
+        working-directory: ios/EducationApp/build/Build/Products/Debug-iphonesimulator
+        run: |
+          zip -r "${GITHUB_WORKSPACE}/EducationApp-Simulator-Appetize.zip" EducationApp.app
+
+      - name: Upload Appetize.io Simulator Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EducationApp-Simulator-Appetize
+          path: EducationApp-Simulator-Appetize.zip
+          retention-days: 30
