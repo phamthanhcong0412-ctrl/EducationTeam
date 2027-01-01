@@ -22,6 +22,9 @@ targets:
         INFOPLIST_FILE: EducationApp/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.education.app
         PRODUCT_NAME: EducationApp
+    scheme:
+      testTargets:
+        - EducationAppTests
   EducationAppTests:
     type: bundle.unit-test
     platform: iOS
