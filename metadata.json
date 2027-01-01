@@ -1,0 +1,6 @@
+{
+  "name": "Học cùng cô",
+  "description": "Ứng dụng học cùng giáo viên dành cho học sinh Việt Nam từ lớp 1 đến lớp 6 với bài giảng video, đề cương, tài liệu PDF và luyện tập tương tác.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

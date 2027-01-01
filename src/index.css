@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --color-primary: #4F63E6;
+    --color-primary-hover: #3F52D6;
+    --color-secondary: #22A99A;
+    --color-accent: #FFCB66;
+    --color-bg: #F7F8FC;
+    --color-surface: #FFFFFF;
+    --color-surface-subtle: #EFF2FA;
+    --color-text-primary: #202640;
+    --color-text-secondary: #687089;
+    --color-border: rgba(32, 38, 64, 0.08);
+    --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    --text-scale: 1;
+  }
+
+  .dark {
+    --color-primary: #6D7EF2;
+    --color-primary-hover: #8190F7;
+    --color-secondary: #34C4B4;
+    --color-accent: #F5BF53;
+    --color-bg: #111524;
+    --color-surface: #1A2035;
+    --color-surface-subtle: #232A45;
+    --color-text-primary: #F3F5FD;
+    --color-text-secondary: #A5AEC8;
+    --color-border: rgba(243, 245, 253, 0.1);
+  }
+
+  html {
+    font-family: var(--font-body);
+    font-size: calc(16px * var(--text-scale));
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .reduce-motion *,
+  .reduce-motion *::before,
+  .reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
