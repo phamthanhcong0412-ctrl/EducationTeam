@@ -98,7 +98,7 @@ export function JoinGroupScreen() {
               setCode(e.target.value.toUpperCase());
               if (lookupState.kind !== 'idle') setLookupState({ kind: 'idle' });
             }}
-            placeholder="Ví dụ: LOP3A-2026"
+            placeholder="Ví dụ: CLASS3A-2026"
             className="flex-1 min-h-[50px] px-4 rounded-2xl bg-[#F7F8FC] dark:bg-[#232A45] border border-[#202640]/12 dark:border-white/12 font-mono font-bold tracking-wider uppercase text-[#202640] dark:text-[#F3F5FD] focus:outline-none focus:ring-2 focus:ring-[#4F63E6]"
           />
           <PrimaryButton type="submit" disabled={!code.trim()}>
@@ -112,7 +112,7 @@ export function JoinGroupScreen() {
             Mã minh họa để kiểm tra nhanh các trạng thái:
           </div>
           <div className="flex flex-wrap gap-2">
-            {['LOP3A-2026', 'TOAN5-2026', 'HET-HAN-2025'].map((sample) => (
+            {['CLASS3A-2026', 'MATH5-2026', 'EXPIRED-2025'].map((sample) => (
               <button
                 key={sample}
                 type="button"

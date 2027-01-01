@@ -16,7 +16,7 @@ import {
   SubjectCard,
   TeacherCard,
 } from '../components/DesignSystem';
-import { speakVietnameseGuide, stopVietnameseGuide } from '../services/speechGuide';
+import { speakLessonGuide, stopLessonGuide } from '../services/speechGuide';
 
 export function HomeScreen() {
   const {
@@ -47,7 +47,7 @@ export function HomeScreen() {
     setIsLoading(false);
   }, [state.settings.networkMode, gradeId]);
 
-  useEffect(() => () => stopVietnameseGuide(), []);
+  useEffect(() => () => stopLessonGuide(), []);
 
   const primaryTeacher = TEACHERS.find((t) => t.isPrimary) || TEACHERS[0];
   const accessibleAll = filterLessons(LESSONS, state.joinedGroupIds, {});
@@ -77,12 +77,12 @@ export function HomeScreen() {
 
   const handleAudioWelcome = () => {
     if (speaking) {
-      stopVietnameseGuide();
+      stopLessonGuide();
       setSpeaking(false);
       return;
     }
     const text = `Chào ${state.profile.displayName}! Con đang ở Lớp ${gradeId}. Hôm nay con hãy chọn một môn học hoặc bấm Xem bài để học cùng cô Lan nhé.`;
-    speakVietnameseGuide(text, state.settings.soundEnabled, setSpeaking);
+    speakLessonGuide(text, state.settings.soundEnabled, setSpeaking);
   };
 
   if (state.settings.networkMode === NetworkSimulationMode.Error) {

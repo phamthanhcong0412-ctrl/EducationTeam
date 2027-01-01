@@ -1,0 +1,33 @@
+name: EducationApp
+options:
+  bundleIdPrefix: com.education
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: vi
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  EducationApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: EducationApp
+    settings:
+      base:
+        INFOPLIST_FILE: EducationApp/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.education.app
+        PRODUCT_NAME: EducationApp
+  EducationAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: EducationAppTests
+    dependencies:
+      - target: EducationApp
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES

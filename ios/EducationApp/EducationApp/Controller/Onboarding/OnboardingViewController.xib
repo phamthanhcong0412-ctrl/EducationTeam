@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="OnboardingViewController" customModule="EducationApp" customModuleProvider="target">
+            <connections>
+                <outlet property="descriptionLabel" destination="ob-desc" id="o-ob-desc"/>
+                <outlet property="gradeCollectionView" destination="ob-grades" id="o-ob-grades"/>
+                <outlet property="headlineLabel" destination="ob-head" id="o-ob-head"/>
+                <outlet property="heroIconImageView" destination="ob-icon" id="o-ob-icon"/>
+                <outlet property="nameFieldContainer" destination="ob-name-box" id="o-ob-namebox"/>
+                <outlet property="nameTextField" destination="ob-name-tf" id="o-ob-nametf"/>
+                <outlet property="primaryActionButton" destination="ob-btn" id="o-ob-btn"/>
+                <outlet property="primaryButtonHeightConstraint" destination="c-ob-btnh" id="o-ob-btnh"/>
+                <outlet property="privacyNoteLabel" destination="ob-privacy" id="o-ob-priv"/>
+                <outlet property="progressLabel" destination="ob-prog" id="o-ob-prog"/>
+                <outlet property="statusBarHeightConstraint" destination="c-ob-sbh" id="o-ob-sbh"/>
+                <outlet property="statusBarView" destination="ob-status" id="o-ob-status"/>
+                <outlet property="view" destination="ob-root" id="o-ob-view"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="ob-root">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ob-status">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="59"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Bước 1 / 5" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ob-prog">
+                    <rect key="frame" x="24" y="75" width="345" height="20"/>
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="18" translatesAutoresizingMaskIntoConstraints="NO" id="ob-stack">
+                    <rect key="frame" x="24" y="135" width="345" height="460"/>
+                    <subviews>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="book.pages.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="ob-icon">
+                            <rect key="frame" x="0.0" y="0.0" width="345" height="72"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="72" id="c-ob-ih"/>
+                            </constraints>
+                        </imageView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Học nhẹ nhàng cùng cô giáo" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ob-head">
+                            <rect key="frame" x="0.0" y="90" width="345" height="30"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tìm đúng bài theo lớp, môn và chương." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ob-desc">
+                            <rect key="frame" x="0.0" y="138" width="345" height="40"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="ob-grades">
+                            <rect key="frame" x="0.0" y="196" width="345" height="200"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="200" id="c-ob-gh"/>
+                            </constraints>
+                            <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="12" minimumInteritemSpacing="12" id="ob-glayout">
+                                <size key="itemSize" width="150" height="56"/>
+                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                            </collectionViewFlowLayout>
+                        </collectionView>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ob-name-box">
+                            <rect key="frame" x="0.0" y="414" width="345" height="52"/>
+                            <subviews>
+                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Ví dụ: Minh An" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ob-name-tf">
+                                    <rect key="frame" x="14" y="6" width="317" height="40"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <textInputTraits key="textInputTraits"/>
+                                </textField>
+                            </subviews>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="52" id="c-ob-nbh"/>
+                                <constraint firstItem="ob-name-tf" firstAttribute="top" secondItem="ob-name-box" secondAttribute="top" constant="6" id="c-ob-tf1"/>
+                                <constraint firstItem="ob-name-tf" firstAttribute="bottom" secondItem="ob-name-box" secondAttribute="bottom" constant="-6" id="c-ob-tf2"/>
+                                <constraint firstItem="ob-name-tf" firstAttribute="leading" secondItem="ob-name-box" secondAttribute="leading" constant="14" id="c-ob-tf3"/>
+                                <constraint firstItem="ob-name-tf" firstAttribute="trailing" secondItem="ob-name-box" secondAttribute="trailing" constant="-14" id="c-ob-tf4"/>
+                            </constraints>
+                        </view>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Không yêu cầu số điện thoại, địa chỉ hoặc ngày sinh." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ob-privacy">
+                            <rect key="frame" x="0.0" y="484" width="345" height="16"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                </stackView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ob-btn">
+                    <rect key="frame" x="24" y="742" width="345" height="52"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="52" id="c-ob-btnh"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                    <state key="normal" title="Tiếp tục"/>
+                    <connections>
+                        <action selector="onPrimaryActionTapped:" destination="-1" eventType="touchUpInside" id="a-ob-btn"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="ob-safe"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="ob-status" firstAttribute="top" secondItem="ob-root" secondAttribute="top" id="c-ob-s1"/>
+                <constraint firstItem="ob-status" firstAttribute="leading" secondItem="ob-root" secondAttribute="leading" id="c-ob-s2"/>
+                <constraint firstItem="ob-status" firstAttribute="trailing" secondItem="ob-root" secondAttribute="trailing" id="c-ob-s3"/>
+                <constraint firstItem="ob-status" firstAttribute="height" constant="59" id="c-ob-sbh"/>
+                <constraint firstItem="ob-prog" firstAttribute="top" secondItem="ob-status" secondAttribute="bottom" constant="16" id="c-ob-p1"/>
+                <constraint firstItem="ob-prog" firstAttribute="leading" secondItem="ob-root" secondAttribute="leading" constant="24" id="c-ob-p2"/>
+                <constraint firstItem="ob-prog" firstAttribute="trailing" secondItem="ob-root" secondAttribute="trailing" constant="-24" id="c-ob-p3"/>
+                <constraint firstItem="ob-stack" firstAttribute="top" secondItem="ob-prog" secondAttribute="bottom" constant="32" id="c-ob-st1"/>
+                <constraint firstItem="ob-stack" firstAttribute="leading" secondItem="ob-root" secondAttribute="leading" constant="24" id="c-ob-st2"/>
+                <constraint firstItem="ob-stack" firstAttribute="trailing" secondItem="ob-root" secondAttribute="trailing" constant="-24" id="c-ob-st3"/>
+                <constraint firstItem="ob-btn" firstAttribute="leading" secondItem="ob-root" secondAttribute="leading" constant="24" id="c-ob-b1"/>
+                <constraint firstItem="ob-btn" firstAttribute="trailing" secondItem="ob-root" secondAttribute="trailing" constant="-24" id="c-ob-b2"/>
+                <constraint firstItem="ob-btn" firstAttribute="bottom" secondItem="ob-safe" secondAttribute="bottom" constant="-24" id="c-ob-b3"/>
+            </constraints>
+            <point key="canvasLocation" x="132" y="100"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="book.pages.fill" catalog="system" width="107" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

@@ -28,7 +28,7 @@ import {
   YouTubePlayerView,
 } from '../components/DesignSystem';
 import { DocumentReaderModal, DocumentViewerItem } from './DocumentReaderModal';
-import { speakVietnameseGuide, stopVietnameseGuide } from '../services/speechGuide';
+import { speakLessonGuide, stopLessonGuide } from '../services/speechGuide';
 import { triggerPdfFileDownload } from '../services/pdfBuilder';
 
 export function LessonDetailScreen({
@@ -52,7 +52,7 @@ export function LessonDetailScreen({
   const [activeDoc, setActiveDoc] = useState<DocumentViewerItem | null>(null);
   const [speaking, setSpeaking] = useState(false);
 
-  useEffect(() => () => stopVietnameseGuide(), []);
+  useEffect(() => () => stopLessonGuide(), []);
 
   const lesson = LESSONS.find((l) => l.id === lessonId);
   if (!lesson || !isLessonAccessibleToStudent(lesson, state.joinedGroupIds)) {
@@ -95,12 +95,12 @@ export function LessonDetailScreen({
 
   const handleSpeakGuide = () => {
     if (speaking) {
-      stopVietnameseGuide();
+      stopLessonGuide();
       setSpeaking(false);
       return;
     }
     const text = lesson.audioGuideText || `${lesson.title}. ${lesson.summary}`;
-    speakVietnameseGuide(text, state.settings.soundEnabled, setSpeaking);
+    speakLessonGuide(text, state.settings.soundEnabled, setSpeaking);
   };
 
   const handleDownloadAttachment = (doc: DocumentViewerItem) => {

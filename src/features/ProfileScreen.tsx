@@ -39,7 +39,7 @@ export function ProfileScreen() {
   const [draftAvatar, setDraftAvatar] = useState(state.profile.avatarId);
 
   const [showSignInBox, setShowSignInBox] = useState(false);
-  const [demoEmail, setDemoEmail] = useState('minhan.lop3@hoccungco.vn');
+  const [demoEmail, setDemoEmail] = useState('student.grade3@education-app.example.com');
   const [mergeNotice, setMergeNotice] = useState<string | null>(null);
 
   const [parentUnlocked, setParentUnlocked] = useState(false);

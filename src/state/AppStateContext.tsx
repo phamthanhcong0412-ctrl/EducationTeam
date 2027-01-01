@@ -29,7 +29,7 @@ interface PersistedState {
   settings: AppSettings;
 }
 
-const STORAGE_KEY = 'hoccungco_state_v1';
+const STORAGE_KEY = 'education_app_state_v1';
 
 const DEFAULT_STATE: PersistedState = {
   hasCompletedOnboarding: false,
@@ -38,11 +38,11 @@ const DEFAULT_STATE: PersistedState = {
     displayName: 'Minh An',
     avatarId: 'owl',
     gradeId: 3,
-    favoriteSubjectIds: ['toan', 'tieng-viet'],
+    favoriteSubjectIds: ['math', 'vietnamese'],
     role: UserRole.Guest,
   },
-  savedLessonIds: ['l3-toan-1'],
-  followedTeacherIds: ['teacher-lan'],
+  savedLessonIds: ['lesson-g3-math-1'],
+  followedTeacherIds: ['teacher-primary'],
   joinedGroupIds: [],
   progressMap: {},
   downloadedAttachmentIds: [],
@@ -369,8 +369,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     (email: string) => {
       // Simulate existing cloud progress record to verify non-destructive merge strategy
       const simulatedCloudProgress: Record<string, LessonProgress> = {
-        'l3-toan-2': {
-          lessonId: 'l3-toan-2',
+        'lesson-g3-math-2': {
+          lessonId: 'lesson-g3-math-2',
           videoPositionSeconds: 180,
           videoProgress: 0.45,
           isCompleted: false,
@@ -388,7 +388,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
             ...prev.profile,
             id: 'student-demo-01',
             role: UserRole.Student,
-            accountEmail: email.trim() || 'hocsinh.demo@hoccungco.vn',
+            accountEmail: email.trim() || 'student.demo@education-app.example.com',
           },
         };
       });
@@ -411,10 +411,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const addArchivedLessonDemoToSaved = useCallback(() => {
     setState((prev) => {
-      if (prev.savedLessonIds.includes('l3-archived-removed')) return prev;
+      if (prev.savedLessonIds.includes('lesson-g3-archived-removed')) return prev;
       return {
         ...prev,
-        savedLessonIds: ['l3-archived-removed', ...prev.savedLessonIds],
+        savedLessonIds: ['lesson-g3-archived-removed', ...prev.savedLessonIds],
       };
     });
   }, []);

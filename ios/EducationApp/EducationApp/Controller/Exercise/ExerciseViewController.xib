@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ExerciseViewController" customModule="EducationApp" customModuleProvider="target">
+            <connections>
+                <outlet property="feedbackLabel" destination="ev-fb" id="o-ev-fb"/>
+                <outlet property="hintLabel" destination="ev-hint" id="o-ev-hint"/>
+                <outlet property="matchingContainerView" destination="ev-match" id="o-ev-match"/>
+                <outlet property="matchingLeftStackView" destination="ev-mleft" id="o-ev-mleft"/>
+                <outlet property="matchingRightStackView" destination="ev-mright" id="o-ev-mright"/>
+                <outlet property="navBarView" destination="ev-nav" id="o-ev-nav"/>
+                <outlet property="optionsTableView" destination="ev-table" id="o-ev-table"/>
+                <outlet property="primaryButton" destination="ev-btn" id="o-ev-btn"/>
+                <outlet property="primaryButtonHeightConstraint" destination="c-ev-bh" id="o-ev-bh"/>
+                <outlet property="progressBar" destination="ev-prog" id="o-ev-prog"/>
+                <outlet property="progressLabel" destination="ev-proglbl" id="o-ev-proglbl"/>
+                <outlet property="promptLabel" destination="ev-prompt" id="o-ev-prompt"/>
+                <outlet property="statusBarHeightConstraint" destination="c-ev-sbh" id="o-ev-sbh"/>
+                <outlet property="statusBarView" destination="ev-status" id="o-ev-status"/>
+                <outlet property="summaryCardView" destination="ev-sum" id="o-ev-sum"/>
+                <outlet property="summaryReviewLabel" destination="ev-srev" id="o-ev-srev"/>
+                <outlet property="summaryScoreLabel" destination="ev-sscore" id="o-ev-sscore"/>
+                <outlet property="titleLabel" destination="ev-title" id="o-ev-title"/>
+                <outlet property="view" destination="ev-root" id="o-ev-view"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="ev-root">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ev-status">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="59"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ev-nav">
+                    <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ev-back">
+                            <rect key="frame" x="8" y="0.0" width="44" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="44" id="c-ev-bkw"/>
+                                <constraint firstAttribute="height" constant="44" id="c-ev-bkh"/>
+                            </constraints>
+                            <state key="normal" image="chevron.left" catalog="system"/>
+                            <connections>
+                                <action selector="onBackTapped:" destination="-1" eventType="touchUpInside" id="a-ev-back"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Luyện tập" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ev-title">
+                            <rect key="frame" x="145" y="11" width="103" height="22"/>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="ev-back" firstAttribute="leading" secondItem="ev-nav" secondAttribute="leading" constant="8" id="c-ev-bk1"/>
+                        <constraint firstItem="ev-back" firstAttribute="centerY" secondItem="ev-nav" secondAttribute="centerY" id="c-ev-bk2"/>
+                        <constraint firstItem="ev-title" firstAttribute="centerX" secondItem="ev-nav" secondAttribute="centerX" id="c-ev-t1"/>
+                        <constraint firstItem="ev-title" firstAttribute="centerY" secondItem="ev-nav" secondAttribute="centerY" id="c-ev-t2"/>
+                    </constraints>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Câu 1/3" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ev-proglbl">
+                    <rect key="frame" x="16" y="115" width="361" height="18"/>
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <progressView opaque="NO" contentMode="scaleToFill" progress="0.33" translatesAutoresizingMaskIntoConstraints="NO" id="ev-prog">
+                    <rect key="frame" x="16" y="141" width="361" height="4"/>
+                </progressView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Câu hỏi luyện tập" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ev-prompt">
+                    <rect key="frame" x="16" y="161" width="361" height="48"/>
+                    <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="68" translatesAutoresizingMaskIntoConstraints="NO" id="ev-table">
+                    <rect key="frame" x="16" y="221" width="361" height="390"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </tableView>
+                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ev-match">
+                    <rect key="frame" x="16" y="221" width="361" height="390"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ev-mcols">
+                            <rect key="frame" x="0.0" y="0.0" width="361" height="220"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="ev-mleft">
+                                    <rect key="frame" x="0.0" y="0.0" width="174.5" height="220"/>
+                                </stackView>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="ev-mright">
+                                    <rect key="frame" x="186.5" y="0.0" width="174.5" height="220"/>
+                                </stackView>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="ev-mcols" firstAttribute="top" secondItem="ev-match" secondAttribute="top" id="c-ev-m1"/>
+                        <constraint firstItem="ev-mcols" firstAttribute="leading" secondItem="ev-match" secondAttribute="leading" id="c-ev-m2"/>
+                        <constraint firstItem="ev-mcols" firstAttribute="trailing" secondItem="ev-match" secondAttribute="trailing" id="c-ev-m3"/>
+                    </constraints>
+                </view>
+                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ev-sum">
+                    <rect key="frame" x="16" y="200" width="361" height="190"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ev-sstack">
+                            <rect key="frame" x="20" y="24" width="321" height="142"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Hoàn thành luyện tập!" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ev-stitle">
+                                    <rect key="frame" x="0.0" y="0.0" width="321" height="28"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đúng ngay lần đầu: 3/3" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ev-sscore">
+                                    <rect key="frame" x="0.0" y="40" width="321" height="22"/>
+                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Nhận xét" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ev-srev">
+                                    <rect key="frame" x="0.0" y="74" width="321" height="68"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="ev-sstack" firstAttribute="top" secondItem="ev-sum" secondAttribute="top" constant="24" id="c-ev-ss1"/>
+                        <constraint firstItem="ev-sstack" firstAttribute="leading" secondItem="ev-sum" secondAttribute="leading" constant="20" id="c-ev-ss2"/>
+                        <constraint firstItem="ev-sstack" firstAttribute="trailing" secondItem="ev-sum" secondAttribute="trailing" constant="-20" id="c-ev-ss3"/>
+                        <constraint firstItem="ev-sstack" firstAttribute="bottom" secondItem="ev-sum" secondAttribute="bottom" constant="-24" id="c-ev-ss4"/>
+                    </constraints>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ev-bottom">
+                    <rect key="frame" x="16" y="640" width="361" height="156"/>
+                    <subviews>
+                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Phản hồi" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ev-fb">
+                            <rect key="frame" x="0.0" y="0.0" width="361" height="22"/>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Gợi ý của cô" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ev-hint">
+                            <rect key="frame" x="0.0" y="30" width="361" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="c-ev-hh"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ev-btn">
+                            <rect key="frame" x="0.0" y="104" width="361" height="52"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="52" id="c-ev-bh"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                            <state key="normal" title="Kiểm tra đáp án"/>
+                            <connections>
+                                <action selector="onPrimaryActionTapped:" destination="-1" eventType="touchUpInside" id="a-ev-btn"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="ev-safe"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="ev-status" firstAttribute="top" secondItem="ev-root" secondAttribute="top" id="c-ev-s1"/>
+                <constraint firstItem="ev-status" firstAttribute="leading" secondItem="ev-root" secondAttribute="leading" id="c-ev-s2"/>
+                <constraint firstItem="ev-status" firstAttribute="trailing" secondItem="ev-root" secondAttribute="trailing" id="c-ev-s3"/>
+                <constraint firstItem="ev-status" firstAttribute="height" constant="59" id="c-ev-sbh"/>
+                <constraint firstItem="ev-nav" firstAttribute="top" secondItem="ev-status" secondAttribute="bottom" id="c-ev-n1"/>
+                <constraint firstItem="ev-nav" firstAttribute="leading" secondItem="ev-root" secondAttribute="leading" id="c-ev-n2"/>
+                <constraint firstItem="ev-nav" firstAttribute="trailing" secondItem="ev-root" secondAttribute="trailing" id="c-ev-n3"/>
+                <constraint firstItem="ev-nav" firstAttribute="height" constant="44" id="c-ev-nh"/>
+                <constraint firstItem="ev-proglbl" firstAttribute="top" secondItem="ev-nav" secondAttribute="bottom" constant="12" id="c-ev-p1"/>
+                <constraint firstItem="ev-proglbl" firstAttribute="leading" secondItem="ev-root" secondAttribute="leading" constant="16" id="c-ev-p2"/>
+                <constraint firstItem="ev-proglbl" firstAttribute="trailing" secondItem="ev-root" secondAttribute="trailing" constant="-16" id="c-ev-p3"/>
+                <constraint firstItem="ev-prog" firstAttribute="top" secondItem="ev-proglbl" secondAttribute="bottom" constant="8" id="c-ev-pg1"/>
+                <constraint firstItem="ev-prog" firstAttribute="leading" secondItem="ev-root" secondAttribute="leading" constant="16" id="c-ev-pg2"/>
+                <constraint firstItem="ev-prog" firstAttribute="trailing" secondItem="ev-root" secondAttribute="trailing" constant="-16" id="c-ev-pg3"/>
+                <constraint firstItem="ev-prompt" firstAttribute="top" secondItem="ev-prog" secondAttribute="bottom" constant="16" id="c-ev-pr1"/>
+                <constraint firstItem="ev-prompt" firstAttribute="leading" secondItem="ev-root" secondAttribute="leading" constant="16" id="c-ev-pr2"/>
+                <constraint firstItem="ev-prompt" firstAttribute="trailing" secondItem="ev-root" secondAttribute="trailing" constant="-16" id="c-ev-pr3"/>
+                <constraint firstItem="ev-table" firstAttribute="top" secondItem="ev-prompt" secondAttribute="bottom" constant="12" id="c-ev-tb1"/>
+                <constraint firstItem="ev-table" firstAttribute="leading" secondItem="ev-root" secondAttribute="leading" constant="16" id="c-ev-tb2"/>
+                <constraint firstItem="ev-table" firstAttribute="trailing" secondItem="ev-root" secondAttribute="trailing" constant="-16" id="c-ev-tb3"/>
+                <constraint firstItem="ev-table" firstAttribute="bottom" secondItem="ev-bottom" secondAttribute="top" constant="-12" id="c-ev-tb4"/>
+                <constraint firstItem="ev-match" firstAttribute="top" secondItem="ev-table" secondAttribute="top" id="c-ev-mc1"/>
+                <constraint firstItem="ev-match" firstAttribute="leading" secondItem="ev-table" secondAttribute="leading" id="c-ev-mc2"/>
+                <constraint firstItem="ev-match" firstAttribute="trailing" secondItem="ev-table" secondAttribute="trailing" id="c-ev-mc3"/>
+                <constraint firstItem="ev-match" firstAttribute="bottom" secondItem="ev-table" secondAttribute="bottom" id="c-ev-mc4"/>
+                <constraint firstItem="ev-sum" firstAttribute="top" secondItem="ev-prog" secondAttribute="bottom" constant="28" id="c-ev-su1"/>
+                <constraint firstItem="ev-sum" firstAttribute="leading" secondItem="ev-root" secondAttribute="leading" constant="16" id="c-ev-su2"/>
+                <constraint firstItem="ev-sum" firstAttribute="trailing" secondItem="ev-root" secondAttribute="trailing" constant="-16" id="c-ev-su3"/>
+                <constraint firstItem="ev-bottom" firstAttribute="leading" secondItem="ev-root" secondAttribute="leading" constant="16" id="c-ev-bt1"/>
+                <constraint firstItem="ev-bottom" firstAttribute="trailing" secondItem="ev-root" secondAttribute="trailing" constant="-16" id="c-ev-bt2"/>
+                <constraint firstItem="ev-bottom" firstAttribute="bottom" secondItem="ev-safe" secondAttribute="bottom" constant="-16" id="c-ev-bt3"/>
+            </constraints>
+            <point key="canvasLocation" x="132" y="100"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="chevron.left" catalog="system" width="97" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

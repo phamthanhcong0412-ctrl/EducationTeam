@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HomeViewController" customModule="EducationApp" customModuleProvider="target">
+            <connections>
+                <outlet property="audioGuideButton" destination="hm-audio" id="o-hm-audio"/>
+                <outlet property="gradeCollectionView" destination="hm-grades" id="o-hm-grades"/>
+                <outlet property="greetingLabel" destination="hm-greet" id="o-hm-greet"/>
+                <outlet property="navBarView" destination="hm-nav" id="o-hm-nav"/>
+                <outlet property="statusBarHeightConstraint" destination="c-hm-sbh" id="o-hm-sbh"/>
+                <outlet property="statusBarView" destination="hm-status" id="o-hm-status"/>
+                <outlet property="tableView" destination="hm-table" id="o-hm-table"/>
+                <outlet property="view" destination="hm-root" id="o-hm-view"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="hm-root">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hm-status">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="59"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hm-nav">
+                    <rect key="frame" x="0.0" y="59" width="393" height="52"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chào con, Minh An" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hm-greet">
+                            <rect key="frame" x="16" y="14" width="220" height="24"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hm-audio">
+                            <rect key="frame" x="249" y="8" width="128" height="36"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="36" id="c-hm-ah"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                            <inset key="contentEdgeInsets" minX="10" minY="0.0" maxX="10" maxY="0.0"/>
+                            <state key="normal" title="Nghe hướng dẫn"/>
+                            <connections>
+                                <action selector="onAudioGuideTapped:" destination="-1" eventType="touchUpInside" id="a-hm-audio"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="hm-greet" firstAttribute="leading" secondItem="hm-nav" secondAttribute="leading" constant="16" id="c-hm-g1"/>
+                        <constraint firstItem="hm-greet" firstAttribute="centerY" secondItem="hm-nav" secondAttribute="centerY" id="c-hm-g2"/>
+                        <constraint firstItem="hm-audio" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="hm-greet" secondAttribute="trailing" constant="8" id="c-hm-a1"/>
+                        <constraint firstItem="hm-audio" firstAttribute="trailing" secondItem="hm-nav" secondAttribute="trailing" constant="-16" id="c-hm-a2"/>
+                        <constraint firstItem="hm-audio" firstAttribute="centerY" secondItem="hm-nav" secondAttribute="centerY" id="c-hm-a3"/>
+                    </constraints>
+                </view>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="hm-grades">
+                    <rect key="frame" x="0.0" y="119" width="393" height="48"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="48" id="c-hm-gh"/>
+                    </constraints>
+                    <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="8" minimumInteritemSpacing="8" id="hm-glayout">
+                        <size key="itemSize" width="84" height="40"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="16" minY="4" maxX="16" maxY="4"/>
+                    </collectionViewFlowLayout>
+                </collectionView>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="132" sectionHeaderHeight="28" sectionFooterHeight="8" translatesAutoresizingMaskIntoConstraints="NO" id="hm-table">
+                    <rect key="frame" x="0.0" y="171" width="393" height="681"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </tableView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="hm-safe"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="hm-status" firstAttribute="top" secondItem="hm-root" secondAttribute="top" id="c-hm-s1"/>
+                <constraint firstItem="hm-status" firstAttribute="leading" secondItem="hm-root" secondAttribute="leading" id="c-hm-s2"/>
+                <constraint firstItem="hm-status" firstAttribute="trailing" secondItem="hm-root" secondAttribute="trailing" id="c-hm-s3"/>
+                <constraint firstItem="hm-status" firstAttribute="height" constant="59" id="c-hm-sbh"/>
+                <constraint firstItem="hm-nav" firstAttribute="top" secondItem="hm-status" secondAttribute="bottom" id="c-hm-n1"/>
+                <constraint firstItem="hm-nav" firstAttribute="leading" secondItem="hm-root" secondAttribute="leading" id="c-hm-n2"/>
+                <constraint firstItem="hm-nav" firstAttribute="trailing" secondItem="hm-root" secondAttribute="trailing" id="c-hm-n3"/>
+                <constraint firstItem="hm-nav" firstAttribute="height" constant="52" id="c-hm-nh"/>
+                <constraint firstItem="hm-grades" firstAttribute="top" secondItem="hm-nav" secondAttribute="bottom" constant="8" id="c-hm-gr1"/>
+                <constraint firstItem="hm-grades" firstAttribute="leading" secondItem="hm-root" secondAttribute="leading" id="c-hm-gr2"/>
+                <constraint firstItem="hm-grades" firstAttribute="trailing" secondItem="hm-root" secondAttribute="trailing" id="c-hm-gr3"/>
+                <constraint firstItem="hm-table" firstAttribute="top" secondItem="hm-grades" secondAttribute="bottom" constant="4" id="c-hm-tb1"/>
+                <constraint firstItem="hm-table" firstAttribute="leading" secondItem="hm-root" secondAttribute="leading" id="c-hm-tb2"/>
+                <constraint firstItem="hm-table" firstAttribute="trailing" secondItem="hm-root" secondAttribute="trailing" id="c-hm-tb3"/>
+                <constraint firstItem="hm-table" firstAttribute="bottom" secondItem="hm-root" secondAttribute="bottom" id="c-hm-tb4"/>
+            </constraints>
+            <point key="canvasLocation" x="132" y="100"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TeacherProfileViewController" customModule="EducationApp" customModuleProvider="target">
+            <connections>
+                <outlet property="followButton" destination="tp-follow" id="o-tp-follow"/>
+                <outlet property="headerCardView" destination="tp-card" id="o-tp-card"/>
+                <outlet property="navBarView" destination="tp-nav" id="o-tp-nav"/>
+                <outlet property="statusBarHeightConstraint" destination="c-tp-sbh" id="o-tp-sbh"/>
+                <outlet property="statusBarView" destination="tp-status" id="o-tp-status"/>
+                <outlet property="tableView" destination="tp-table" id="o-tp-table"/>
+                <outlet property="teacherBioLabel" destination="tp-bio" id="o-tp-bio"/>
+                <outlet property="teacherNameLabel" destination="tp-name" id="o-tp-name"/>
+                <outlet property="teacherTitleLabel" destination="tp-subtitle" id="o-tp-sub"/>
+                <outlet property="titleLabel" destination="tp-title" id="o-tp-title"/>
+                <outlet property="view" destination="tp-root" id="o-tp-view"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="tp-root">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tp-status">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="59"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tp-nav">
+                    <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tp-back">
+                            <rect key="frame" x="8" y="0.0" width="44" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="44" id="c-tp-bw"/>
+                                <constraint firstAttribute="height" constant="44" id="c-tp-bh"/>
+                            </constraints>
+                            <state key="normal" image="chevron.left" catalog="system"/>
+                            <connections>
+                                <action selector="onBackTapped:" destination="-1" eventType="touchUpInside" id="a-tp-back"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Hồ sơ giáo viên" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tp-title">
+                            <rect key="frame" x="120" y="11" width="153" height="22"/>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="tp-back" firstAttribute="leading" secondItem="tp-nav" secondAttribute="leading" constant="8" id="c-tp-b1"/>
+                        <constraint firstItem="tp-back" firstAttribute="centerY" secondItem="tp-nav" secondAttribute="centerY" id="c-tp-b2"/>
+                        <constraint firstItem="tp-title" firstAttribute="centerX" secondItem="tp-nav" secondAttribute="centerX" id="c-tp-t1"/>
+                        <constraint firstItem="tp-title" firstAttribute="centerY" secondItem="tp-nav" secondAttribute="centerY" id="c-tp-t2"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tp-card">
+                    <rect key="frame" x="16" y="119" width="361" height="176"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="tp-stack">
+                            <rect key="frame" x="16" y="16" width="329" height="144"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Cô Nguyễn Thị Lan" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="tp-name">
+                                    <rect key="frame" x="0.0" y="0.0" width="329" height="24"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Giáo viên Tiểu học" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="tp-subtitle">
+                                    <rect key="frame" x="0.0" y="32" width="329" height="18"/>
+                                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Giới thiệu giáo viên" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="tp-bio">
+                                    <rect key="frame" x="0.0" y="58" width="329" height="32"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tp-follow">
+                                    <rect key="frame" x="0.0" y="98" width="329" height="46"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="46" id="c-tp-fh"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                    <state key="normal" title="Theo dõi giáo viên"/>
+                                    <connections>
+                                        <action selector="onFollowTapped:" destination="-1" eventType="touchUpInside" id="a-tp-fol"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="tp-stack" firstAttribute="top" secondItem="tp-card" secondAttribute="top" constant="16" id="c-tp-st1"/>
+                        <constraint firstItem="tp-stack" firstAttribute="leading" secondItem="tp-card" secondAttribute="leading" constant="16" id="c-tp-st2"/>
+                        <constraint firstItem="tp-stack" firstAttribute="trailing" secondItem="tp-card" secondAttribute="trailing" constant="-16" id="c-tp-st3"/>
+                        <constraint firstItem="tp-stack" firstAttribute="bottom" secondItem="tp-card" secondAttribute="bottom" constant="-16" id="c-tp-st4"/>
+                    </constraints>
+                </view>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="76" translatesAutoresizingMaskIntoConstraints="NO" id="tp-table">
+                    <rect key="frame" x="0.0" y="307" width="393" height="545"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </tableView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="tp-safe"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="tp-status" firstAttribute="top" secondItem="tp-root" secondAttribute="top" id="c-tp-s1"/>
+                <constraint firstItem="tp-status" firstAttribute="leading" secondItem="tp-root" secondAttribute="leading" id="c-tp-s2"/>
+                <constraint firstItem="tp-status" firstAttribute="trailing" secondItem="tp-root" secondAttribute="trailing" id="c-tp-s3"/>
+                <constraint firstItem="tp-status" firstAttribute="height" constant="59" id="c-tp-sbh"/>
+                <constraint firstItem="tp-nav" firstAttribute="top" secondItem="tp-status" secondAttribute="bottom" id="c-tp-n1"/>
+                <constraint firstItem="tp-nav" firstAttribute="leading" secondItem="tp-root" secondAttribute="leading" id="c-tp-n2"/>
+                <constraint firstItem="tp-nav" firstAttribute="trailing" secondItem="tp-root" secondAttribute="trailing" id="c-tp-n3"/>
+                <constraint firstItem="tp-nav" firstAttribute="height" constant="44" id="c-tp-nh"/>
+                <constraint firstItem="tp-card" firstAttribute="top" secondItem="tp-nav" secondAttribute="bottom" constant="16" id="c-tp-c1"/>
+                <constraint firstItem="tp-card" firstAttribute="leading" secondItem="tp-root" secondAttribute="leading" constant="16" id="c-tp-c2"/>
+                <constraint firstItem="tp-card" firstAttribute="trailing" secondItem="tp-root" secondAttribute="trailing" constant="-16" id="c-tp-c3"/>
+                <constraint firstItem="tp-table" firstAttribute="top" secondItem="tp-card" secondAttribute="bottom" constant="12" id="c-tp-tb1"/>
+                <constraint firstItem="tp-table" firstAttribute="leading" secondItem="tp-root" secondAttribute="leading" id="c-tp-tb2"/>
+                <constraint firstItem="tp-table" firstAttribute="trailing" secondItem="tp-root" secondAttribute="trailing" id="c-tp-tb3"/>
+                <constraint firstItem="tp-table" firstAttribute="bottom" secondItem="tp-root" secondAttribute="bottom" id="c-tp-tb4"/>
+            </constraints>
+            <point key="canvasLocation" x="132" y="100"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="chevron.left" catalog="system" width="97" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

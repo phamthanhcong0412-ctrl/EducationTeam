@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="LessonDetailViewController" customModule="EducationApp" customModuleProvider="target">
+            <connections>
+                <outlet property="attachmentsHeightConstraint" destination="c-ld-ah" id="o-ld-ah"/>
+                <outlet property="attachmentsTableView" destination="ld-att" id="o-ld-att"/>
+                <outlet property="bodyTextLabel" destination="ld-body" id="o-ld-body"/>
+                <outlet property="completeButton" destination="ld-complete" id="o-ld-comp"/>
+                <outlet property="completeButtonHeightConstraint" destination="c-ld-ch" id="o-ld-ch"/>
+                <outlet property="contentCardView" destination="ld-card" id="o-ld-card"/>
+                <outlet property="lessonMetaLabel" destination="ld-meta" id="o-ld-meta"/>
+                <outlet property="lessonTitleLabel" destination="ld-ltitle" id="o-ld-ltitle"/>
+                <outlet property="navBarView" destination="ld-nav" id="o-ld-nav"/>
+                <outlet property="navTitleLabel" destination="ld-ntitle" id="o-ld-ntitle"/>
+                <outlet property="saveButton" destination="ld-save" id="o-ld-save"/>
+                <outlet property="secondaryActionButton" destination="ld-action" id="o-ld-action"/>
+                <outlet property="sectionSegmentedControl" destination="ld-seg" id="o-ld-seg"/>
+                <outlet property="statusBarHeightConstraint" destination="c-ld-sbh" id="o-ld-sbh"/>
+                <outlet property="statusBarView" destination="ld-status" id="o-ld-status"/>
+                <outlet property="videoContainerView" destination="ld-video" id="o-ld-video"/>
+                <outlet property="videoPlaceholderLabel" destination="ld-vph" id="o-ld-vph"/>
+                <outlet property="view" destination="ld-root" id="o-ld-view"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="ld-root">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ld-status">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="59"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ld-nav">
+                    <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ld-back">
+                            <rect key="frame" x="8" y="0.0" width="44" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="44" id="c-ld-bw"/>
+                                <constraint firstAttribute="height" constant="44" id="c-ld-bh"/>
+                            </constraints>
+                            <state key="normal" image="chevron.left" catalog="system"/>
+                            <connections>
+                                <action selector="onBackTapped:" destination="-1" eventType="touchUpInside" id="a-ld-back"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Bài học" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ld-ntitle">
+                            <rect key="frame" x="155" y="11" width="83" height="22"/>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ld-save">
+                            <rect key="frame" x="341" y="0.0" width="44" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="44" id="c-ld-sw"/>
+                                <constraint firstAttribute="height" constant="44" id="c-ld-sh"/>
+                            </constraints>
+                            <state key="normal" image="bookmark" catalog="system"/>
+                            <connections>
+                                <action selector="onSaveTapped:" destination="-1" eventType="touchUpInside" id="a-ld-save"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="ld-back" firstAttribute="leading" secondItem="ld-nav" secondAttribute="leading" constant="8" id="c-ld-b1"/>
+                        <constraint firstItem="ld-back" firstAttribute="centerY" secondItem="ld-nav" secondAttribute="centerY" id="c-ld-b2"/>
+                        <constraint firstItem="ld-ntitle" firstAttribute="centerX" secondItem="ld-nav" secondAttribute="centerX" id="c-ld-t1"/>
+                        <constraint firstItem="ld-ntitle" firstAttribute="centerY" secondItem="ld-nav" secondAttribute="centerY" id="c-ld-t2"/>
+                        <constraint firstItem="ld-save" firstAttribute="trailing" secondItem="ld-nav" secondAttribute="trailing" constant="-8" id="c-ld-sv1"/>
+                        <constraint firstItem="ld-save" firstAttribute="centerY" secondItem="ld-nav" secondAttribute="centerY" id="c-ld-sv2"/>
+                    </constraints>
+                </view>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ld-scroll">
+                    <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="ld-stack">
+                            <rect key="frame" x="16" y="16" width="361" height="620"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ld-video">
+                                    <rect key="frame" x="0.0" y="0.0" width="361" height="203"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Video chưa khả dụng" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ld-vph">
+                                            <rect key="frame" x="20" y="80" width="321" height="43"/>
+                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <color key="backgroundColor" white="0.1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="ld-video" secondAttribute="height" multiplier="16:9" id="c-ld-vr"/>
+                                        <constraint firstItem="ld-vph" firstAttribute="centerY" secondItem="ld-video" secondAttribute="centerY" id="c-ld-vp1"/>
+                                        <constraint firstItem="ld-vph" firstAttribute="leading" secondItem="ld-video" secondAttribute="leading" constant="20" id="c-ld-vp2"/>
+                                        <constraint firstItem="ld-vph" firstAttribute="trailing" secondItem="ld-video" secondAttribute="trailing" constant="-20" id="c-ld-vp3"/>
+                                    </constraints>
+                                </view>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tên bài học" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ld-ltitle">
+                                    <rect key="frame" x="0.0" y="217" width="361" height="26"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="21"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Lớp 3 · Cô Nguyễn Thị Lan" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ld-meta">
+                                    <rect key="frame" x="0.0" y="257" width="361" height="18"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ld-complete">
+                                    <rect key="frame" x="0.0" y="289" width="361" height="48"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="48" id="c-ld-ch"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                    <state key="normal" title="Đánh dấu đã học"/>
+                                    <connections>
+                                        <action selector="onCompleteTapped:" destination="-1" eventType="touchUpInside" id="a-ld-comp"/>
+                                    </connections>
+                                </button>
+                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="ld-seg">
+                                    <rect key="frame" x="0.0" y="351" width="361" height="33"/>
+                                    <segments>
+                                        <segment title="Nội dung"/>
+                                        <segment title="Đề cương"/>
+                                        <segment title="Luyện tập"/>
+                                    </segments>
+                                    <connections>
+                                        <action selector="onSectionChanged:" destination="-1" eventType="valueChanged" id="a-ld-seg"/>
+                                    </connections>
+                                </segmentedControl>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ld-card">
+                                    <rect key="frame" x="0.0" y="398" width="361" height="222"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ld-card-stack">
+                                            <rect key="frame" x="16" y="16" width="329" height="190"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Nội dung bài học" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="ld-body">
+                                                    <rect key="frame" x="0.0" y="0.0" width="329" height="50"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="NO" style="plain" separatorStyle="none" rowHeight="78" translatesAutoresizingMaskIntoConstraints="NO" id="ld-att">
+                                                    <rect key="frame" x="0.0" y="62" width="329" height="78"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="78" id="c-ld-ah"/>
+                                                    </constraints>
+                                                </tableView>
+                                                <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ld-action">
+                                                    <rect key="frame" x="0.0" y="152" width="329" height="48"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="48" id="c-ld-acth"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                    <state key="normal" title="Bắt đầu luyện tập"/>
+                                                    <connections>
+                                                        <action selector="onSecondaryActionTapped:" destination="-1" eventType="touchUpInside" id="a-ld-act"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    <constraints>
+                                        <constraint firstItem="ld-card-stack" firstAttribute="top" secondItem="ld-card" secondAttribute="top" constant="16" id="c-ld-cs1"/>
+                                        <constraint firstItem="ld-card-stack" firstAttribute="leading" secondItem="ld-card" secondAttribute="leading" constant="16" id="c-ld-cs2"/>
+                                        <constraint firstItem="ld-card-stack" firstAttribute="trailing" secondItem="ld-card" secondAttribute="trailing" constant="-16" id="c-ld-cs3"/>
+                                        <constraint firstItem="ld-card-stack" firstAttribute="bottom" secondItem="ld-card" secondAttribute="bottom" constant="-16" id="c-ld-cs4"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="ld-stack" firstAttribute="top" secondItem="ld-scroll" secondAttribute="top" constant="16" id="c-ld-sc1"/>
+                        <constraint firstItem="ld-stack" firstAttribute="leading" secondItem="ld-scroll" secondAttribute="leading" constant="16" id="c-ld-sc2"/>
+                        <constraint firstItem="ld-stack" firstAttribute="trailing" secondItem="ld-scroll" secondAttribute="trailing" constant="-16" id="c-ld-sc3"/>
+                        <constraint firstItem="ld-stack" firstAttribute="bottom" secondItem="ld-scroll" secondAttribute="bottom" constant="-28" id="c-ld-sc4"/>
+                        <constraint firstItem="ld-stack" firstAttribute="width" secondItem="ld-scroll" secondAttribute="width" constant="-32" id="c-ld-scw"/>
+                    </constraints>
+                </scrollView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="ld-safe"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="ld-status" firstAttribute="top" secondItem="ld-root" secondAttribute="top" id="c-ld-s1"/>
+                <constraint firstItem="ld-status" firstAttribute="leading" secondItem="ld-root" secondAttribute="leading" id="c-ld-s2"/>
+                <constraint firstItem="ld-status" firstAttribute="trailing" secondItem="ld-root" secondAttribute="trailing" id="c-ld-s3"/>
+                <constraint firstItem="ld-status" firstAttribute="height" constant="59" id="c-ld-sbh"/>
+                <constraint firstItem="ld-nav" firstAttribute="top" secondItem="ld-status" secondAttribute="bottom" id="c-ld-n1"/>
+                <constraint firstItem="ld-nav" firstAttribute="leading" secondItem="ld-root" secondAttribute="leading" id="c-ld-n2"/>
+                <constraint firstItem="ld-nav" firstAttribute="trailing" secondItem="ld-root" secondAttribute="trailing" id="c-ld-n3"/>
+                <constraint firstItem="ld-nav" firstAttribute="height" constant="44" id="c-ld-nh"/>
+                <constraint firstItem="ld-scroll" firstAttribute="top" secondItem="ld-nav" secondAttribute="bottom" id="c-ld-sl1"/>
+                <constraint firstItem="ld-scroll" firstAttribute="leading" secondItem="ld-root" secondAttribute="leading" id="c-ld-sl2"/>
+                <constraint firstItem="ld-scroll" firstAttribute="trailing" secondItem="ld-root" secondAttribute="trailing" id="c-ld-sl3"/>
+                <constraint firstItem="ld-scroll" firstAttribute="bottom" secondItem="ld-root" secondAttribute="bottom" id="c-ld-sl4"/>
+            </constraints>
+            <point key="canvasLocation" x="132" y="100"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="bookmark" catalog="system" width="110" height="128"/>
+        <image name="chevron.left" catalog="system" width="97" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

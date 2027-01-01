@@ -1,8 +1,8 @@
 /**
- * On-demand Vietnamese speech synthesis helper for Grades 1–2 ("Nghe cô hướng dẫn").
+ * On-demand speech synthesis helper for Grades 1–2 audio instructions.
  * Strictly user-triggered — NEVER autoplays audio.
  */
-export function speakVietnameseGuide(
+export function speakLessonGuide(
   text: string,
   enabled: boolean,
   onStateChange?: (speaking: boolean) => void
@@ -19,9 +19,9 @@ export function speakVietnameseGuide(
   utterance.pitch = 1.04;
 
   const voices = window.speechSynthesis.getVoices();
-  const viVoice = voices.find((v) => v.lang.toLowerCase().startsWith('vi'));
-  if (viVoice) {
-    utterance.voice = viVoice;
+  const preferredVoice = voices.find((v) => v.lang.toLowerCase().startsWith('vi'));
+  if (preferredVoice) {
+    utterance.voice = preferredVoice;
   }
 
   utterance.onstart = () => onStateChange?.(true);
@@ -31,7 +31,7 @@ export function speakVietnameseGuide(
   window.speechSynthesis.speak(utterance);
 }
 
-export function stopVietnameseGuide(): void {
+export function stopLessonGuide(): void {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="ExerciseOptionTableViewCell" rowHeight="68" id="eo-cell" customClass="ExerciseOptionTableViewCell" customModule="EducationApp" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="68"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="eo-cell" id="eo-content">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="68"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eo-box">
+                        <rect key="frame" x="0.0" y="5" width="393" height="58"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đáp án" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="eo-title">
+                                <rect key="frame" x="16" y="16" width="321" height="26"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="eo-icon">
+                                <rect key="frame" x="349" y="17" width="24" height="24"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="24" id="c-eo-iw"/>
+                                    <constraint firstAttribute="height" constant="24" id="c-eo-ih"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="56" id="c-eo-mh"/>
+                            <constraint firstItem="eo-title" firstAttribute="top" secondItem="eo-box" secondAttribute="top" constant="14" id="c-eo-1"/>
+                            <constraint firstItem="eo-title" firstAttribute="leading" secondItem="eo-box" secondAttribute="leading" constant="16" id="c-eo-2"/>
+                            <constraint firstItem="eo-title" firstAttribute="bottom" secondItem="eo-box" secondAttribute="bottom" constant="-14" id="c-eo-3"/>
+                            <constraint firstItem="eo-icon" firstAttribute="leading" secondItem="eo-title" secondAttribute="trailing" constant="12" id="c-eo-4"/>
+                            <constraint firstItem="eo-icon" firstAttribute="trailing" secondItem="eo-box" secondAttribute="trailing" constant="-16" id="c-eo-5"/>
+                            <constraint firstItem="eo-icon" firstAttribute="centerY" secondItem="eo-box" secondAttribute="centerY" id="c-eo-6"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="eo-box" firstAttribute="top" secondItem="eo-content" secondAttribute="top" constant="5" id="c-eo-b1"/>
+                    <constraint firstItem="eo-box" firstAttribute="leading" secondItem="eo-content" secondAttribute="leading" id="c-eo-b2"/>
+                    <constraint firstItem="eo-box" firstAttribute="trailing" secondItem="eo-content" secondAttribute="trailing" id="c-eo-b3"/>
+                    <constraint firstItem="eo-box" firstAttribute="bottom" secondItem="eo-content" secondAttribute="bottom" constant="-5" id="c-eo-b4"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="containerView" destination="eo-box" id="o-eo-box"/>
+                <outlet property="stateImageView" destination="eo-icon" id="o-eo-icon"/>
+                <outlet property="titleLabel" destination="eo-title" id="o-eo-title"/>
+            </connections>
+            <point key="canvasLocation" x="132" y="60"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="circle" catalog="system" width="128" height="123"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
