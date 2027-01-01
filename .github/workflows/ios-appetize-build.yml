@@ -7,9 +7,13 @@ on:
       - '.github/workflows/ios-appetize-build.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-simulator:
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,7 +25,7 @@ jobs:
         working-directory: ios/EducationApp
         run: xcodegen generate
 
-      - name: Build iOS Simulator .app bundle
+      - name: Build Universal iOS Simulator .app bundle (arm64 + x86_64)
         working-directory: ios/EducationApp
         run: |
           xcodebuild \
@@ -31,17 +35,70 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
             -derivedDataPath build \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
+            EXCLUDED_ARCHS="" \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Verify architectures & Simulator launch smoke test
+        working-directory: ios/EducationApp/build/Build/Products/Debug-iphonesimulator
+        run: |
+          echo "=== Architectures in EducationApp.app ==="
+          lipo -info EducationApp.app/EducationApp
+
+          echo "=== Check Info.plist ==="
+          plutil -p EducationApp.app/Info.plist | grep -E "CFBundleIdentifier|CFBundleExecutable|UISceneDelegateClassName|MinimumOSVersion" || true
+
+          echo "=== Boot Simulator & verify app launches without crashing ==="
+          SIM_ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)['devices']
+          for runtime in sorted(data.keys(), reverse=True):
+              if 'iOS' not in runtime:
+                  continue
+              for d in data[runtime]:
+                  if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
+                      print(d['udid'])
+                      sys.exit(0)
+          ")
+          echo "Booting Simulator: ${SIM_ID}"
+          xcrun simctl boot "${SIM_ID}" || true
+          xcrun simctl bootstatus "${SIM_ID}" -b
+          xcrun simctl install "${SIM_ID}" "$PWD/EducationApp.app"
+          APP_PID=$(xcrun simctl launch "${SIM_ID}" com.education.app | awk '{print $2}')
+          echo "Launched com.education.app with PID: ${APP_PID}"
+          sleep 4
+          if ! xcrun simctl spawn "${SIM_ID}" launchctl list | grep -q "com.education.app"; then
+            echo "ERROR: App crashed or exited shortly after launch!"
+            exit 1
+          fi
+          echo "Smoke test PASSED: com.education.app stayed running!"
+          xcrun simctl shutdown "${SIM_ID}" || true
 
       - name: Zip EducationApp.app for Appetize.io
         working-directory: ios/EducationApp/build/Build/Products/Debug-iphonesimulator
         run: |
-          zip -r "${GITHUB_WORKSPACE}/EducationApp-Simulator-Appetize.zip" EducationApp.app
+          rm -f "${GITHUB_WORKSPACE}/EducationApp.app.zip"
+          zip -ry "${GITHUB_WORKSPACE}/EducationApp.app.zip" EducationApp.app
+          echo "=== Top-level entries inside zip ==="
+          unzip -l "${GITHUB_WORKSPACE}/EducationApp.app.zip" | head -n 20
 
-      - name: Upload Appetize.io Simulator Artifact
+      - name: Publish single-zip to GitHub Release (drag directly into Appetize.io)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: appetize-latest
+          name: "EducationApp iOS Simulator (Appetize.io)"
+          body: |
+            Download `EducationApp.app.zip` below and drag it directly into Appetize.io (NO need to unzip!).
+            - Built as Universal iOS Simulator (`arm64` + `x86_64`)
+            - Smoke-tested on a booted iOS Simulator in GitHub Actions
+          make_latest: true
+          files: EducationApp.app.zip
+
+      - name: Upload GitHub Actions Artifact (note - GitHub wraps artifacts in an extra zip)
         uses: actions/upload-artifact@v4
         with:
           name: EducationApp-Simulator-Appetize
-          path: EducationApp-Simulator-Appetize.zip
+          path: EducationApp.app.zip
           retention-days: 30
