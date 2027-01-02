@@ -29,117 +29,78 @@ jobs:
       - name: Production Vite build
         run: npm run build
 
-  ios-xib-check:
-    name: iOS XIB & Outlet Wiring Check
+  ios-structure-check:
+    name: iOS SwiftUI Structure & Plist Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate XIB XML, IDs, IBOutlets & IBActions
+      - name: Validate pure SwiftUI layout, Info.plist & Storyboard XML
         run: |
           python3 - <<'PY'
-          import os, re, sys, xml.etree.ElementTree as ET
+          import os, plistlib, sys, xml.etree.ElementTree as ET
 
           root_dir = "ios/EducationApp/EducationApp"
-          xibs, storyboards, swifts = [], [], {}
-
-          for dp, _, fns in os.walk(root_dir):
-              for fn in fns:
-                  p = os.path.join(dp, fn)
-                  if fn.endswith(".xib"):
-                      xibs.append(p)
-                  elif fn.endswith(".storyboard"):
-                      storyboards.append(p)
-                  elif fn.endswith(".swift"):
-                      swifts[os.path.splitext(fn)[0]] = p
-
+          required_files = [
+              "Application/EducationAppApp.swift",
+              "Config/AppTheme.swift",
+              "Enum/LearningEnums.swift",
+              "Model/LearningModels.swift",
+              "Service/LearningRepository.swift",
+              "Singleton/LearningStore.swift",
+              "Utils/LearningHelpers.swift",
+              "View/Components/StitchComponents.swift",
+              "View/Home/HomeView.swift",
+              "View/Course/CourseDetailView.swift",
+              "View/Lesson/LessonDetailView.swift",
+              "Info.plist",
+          ]
           errors = []
 
-          def check_xml(path, is_xib=True):
+          for rel in required_files:
+              full = os.path.join(root_dir, rel)
+              if not os.path.isfile(full):
+                  errors.append(f"[MISSING FILE] {full}")
+
+          # Đảm bảo không còn sót file .xib cũ nào
+          leftover_xibs = []
+          storyboards = []
+          for dp, _, fns in os.walk(root_dir):
+              for fn in fns:
+                  full = os.path.join(dp, fn)
+                  if fn.endswith(".xib"):
+                      leftover_xibs.append(full)
+                  elif fn.endswith(".storyboard"):
+                      storyboards.append(full)
+
+          if leftover_xibs:
+              errors.append(f"[LEFTOVER XIBS] {leftover_xibs}")
+
+          # Kiểm tra Info.plist hợp lệ và không còn trỏ về SceneDelegate cũ
+          plist_path = os.path.join(root_dir, "Info.plist")
+          if os.path.isfile(plist_path):
+              with open(plist_path, "rb") as f:
+                  pl = plistlib.load(f)
+              if "UIApplicationSceneManifest" in pl:
+                  errors.append("[STALE MANIFEST] Info.plist still contains UIApplicationSceneManifest")
+              if pl.get("CFBundleDisplayName") != "Học cùng cô":
+                  errors.append(f"[DISPLAY NAME] Unexpected CFBundleDisplayName: {pl.get('CFBundleDisplayName')}")
+
+          # Kiểm tra XML storyboard màn hình chờ
+          for sb in sorted(storyboards):
               try:
-                  tree = ET.parse(path)
-              except Exception as e:
-                  errors.append(f"[XML] {path}: {e}")
-                  return
-              r = tree.getroot()
-              ids = {}
-              for elem in r.iter():
-                  eid = elem.attrib.get("id")
-                  if eid:
-                      if eid in ids:
-                          errors.append(f"[DUPLICATE ID] {path}: {eid}")
-                      ids[eid] = elem.tag
-              for elem in r.iter():
-                  if elem.tag in ("outlet", "action"):
-                      dest = elem.attrib.get("destination")
-                      if dest and dest not in ids:
-                          errors.append(f"[BAD {elem.tag.upper()} DEST] {path}: {dest}")
-                  elif elem.tag == "constraint":
-                      for attr in ("firstItem", "secondItem"):
-                          ref = elem.attrib.get(attr)
-                          if ref and ref not in ids:
-                              errors.append(f"[BAD CONSTRAINT {attr}] {path}: {ref}")
-              if not is_xib:
-                  return
-              base = os.path.splitext(os.path.basename(path))[0]
-              swift_path = swifts.get(base)
-              if not swift_path:
-                  errors.append(f"[MISSING SWIFT] {path}")
-                  return
-              with open(swift_path, "r", encoding="utf-8") as f:
-                  code = f.read()
-              swift_outlets = set(re.findall(r"@IBOutlet\s+(?:(?:private|fileprivate|internal|public|open)\s+)?(?:weak\s+)?var\s+(\w+)\s*:", code))
-              swift_actions = set()
-              for m in re.finditer(r"@IBAction\s+(?:(?:private|fileprivate|internal|public|open)\s+)?func\s+(\w+)\s*\(([^)]*)\)", code):
-                  swift_actions.add(m.group(1) + (":" if m.group(2).strip() else ""))
-
-              is_cell = "Cell" in base
-              xib_outlets, xib_actions = set(), set()
-              if is_cell:
-                  cell = r.find(".//tableViewCell") or r.find(".//collectionViewCell")
-                  if cell is None:
-                      errors.append(f"[NO CELL ROOT] {path}")
-                      return
-                  conns = cell.find("connections")
-                  if conns is not None:
-                      for o in conns.findall("outlet"):
-                          xib_outlets.add(o.attrib.get("property"))
-                  for act in r.findall(".//action"):
-                      if act.attrib.get("destination") == cell.attrib.get("id"):
-                          xib_actions.add(act.attrib.get("selector"))
-              else:
-                  owner = r.find(".//placeholder[@placeholderIdentifier='IBFilesOwner']")
-                  if owner is None:
-                      errors.append(f"[NO FILES OWNER] {path}")
-                      return
-                  conns = owner.find("connections")
-                  if conns is not None:
-                      for o in conns.findall("outlet"):
-                          xib_outlets.add(o.attrib.get("property"))
-                  if "view" not in xib_outlets:
-                      errors.append(f"[MISSING VIEW OUTLET] {path}")
-                  xib_outlets.discard("view")
-                  for act in r.findall(".//action"):
-                      if act.attrib.get("destination") == owner.attrib.get("id"):
-                          xib_actions.add(act.attrib.get("selector"))
-
-              if swift_outlets != xib_outlets:
-                  errors.append(f"[OUTLET MISMATCH] {path}: swift={sorted(swift_outlets)} xib={sorted(xib_outlets)}")
-              if swift_actions != xib_actions:
-                  errors.append(f"[ACTION MISMATCH] {path}: swift={sorted(swift_actions)} xib={sorted(xib_actions)}")
-
-          for p in sorted(xibs):
-              check_xml(p, True)
-          for p in sorted(storyboards):
-              check_xml(p, False)
+                  ET.parse(sb)
+              except Exception as exc:
+                  errors.append(f"[BAD STORYBOARD XML] {sb}: {exc}")
 
           if errors:
-              print("XIB validation failed:")
+              print("iOS structure check failed:")
               for err in errors:
                   print(" -", err)
               sys.exit(1)
-          print(f"Validated {len(xibs)} XIBs and {len(storyboards)} Storyboards cleanly.")
+
+          print(f"Validated {len(required_files)} SwiftUI files, Info.plist, and {len(storyboards)} storyboard(s) cleanly.")
           PY
 
   ios-build-and-test:

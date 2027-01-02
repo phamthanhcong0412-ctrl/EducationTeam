@@ -1,32 +1,51 @@
-# EducationApp (Học cùng cô) — UIKit + XIB Native iOS Project (dựng theo SwiftBaseApp)
+# Học cùng cô — Dự án iOS SwiftUI thuần (3 màn hình Stitch)
 
-## 1. Kiến trúc bám sát `SwiftBaseApp`
-Dự án iOS tại `ios/EducationApp` được xây dựng hoàn toàn bằng **UIKit + Interface Builder (`.xib`)** theo đúng khung xương `SwiftBaseApp` (`MVC + Service Layer`):
-- **Application**: `AppDelegate` (tự kiểm tra load toàn bộ `.xib` trong `#if DEBUG`), `SceneDelegate` (Onboarding → `UITabBarController` 4 tab với 4 `UINavigationController` độc lập), `LaunchScreen.storyboard`.
-- **Base**: `BaseViewController` (ẩn nav hệ thống, tự tính `statusBarHeight` cho nav bar vẽ trong XIB), `BaseViewController+Navigation` (`pushVC`/`presentVC`/`popVC`/`popToRoot`), `BaseNaviViewController`, `BaseListViewController`, `BaseFormViewController`, `BaseDataModel`, `Reusable` (`registerNibCell`/`dequeueCell`), `Array+Safe`, `BaseEntity`, `ServerRequest`, `ServerError`, `TokenAuthHandler`, `BaseServiceOutput`, `AppColor`, `BaseDialog`, `BasePopupViewController` (kèm `.xib`), `LoadingHUD`, `Toast`, `ImageLoader`, `UIViewController+Feedback`.
-- **Service & Singleton**: `LearningService` (`class func` gọi qua `ServerRequest` + `HeaderService` + `ServerDataProvider`), `LearningStore`, `MockCatalog`, `AppUser`, `CacheUtils`, `CacheManager`, `PDFDocumentService`, `SpeechGuideService`.
-- **100% màn hình & cell đều vẽ bằng `.xib`**:
-  - Cells: `GradeChipCollectionViewCell`, `TeacherCardTableViewCell`, `LessonCardTableViewCell`, `AttachmentTableViewCell`, `ExerciseOptionTableViewCell`.
-  - Screens: `OnboardingViewController`, `HomeViewController`, `ExploreViewController`, `LibraryViewController`, `ProfileViewController`, `TeacherProfileViewController`, `CourseDetailViewController`, `LessonDetailViewController`, `PDFReaderViewController`, `ExerciseViewController`, `JoinGroupViewController`, `ParentalGateViewController`, `BasePopupViewController`.
+Ứng dụng iOS native được tổ chức trực tiếp trong cấu trúc thư mục gốc `EducationApp/` (theo base `SwiftBaseApp` của bạn), đã loại bỏ hoàn toàn các màn hình thừa và các file UIKit `.xib` cũ.
 
-## 2. Cách mở & chạy trên Xcode (iOS 15.0+)
-### Cách 1: Dùng script `generate_xcodeproj.rb` + CocoaPods (giống `SwiftBaseApp`)
-```bash
-cd ios/EducationApp
-ruby generate_xcodeproj.rb
-pod install
-open EducationApp.xcworkspace
+## 3 màn hình chính (theo Google Stitch HTML)
+
+1. **Trang chủ (`View/Home/HomeView.swift`)** — Header gọn + dropdown đổi Lớp 1–6, tiêu đề lớn + ô tìm kiếm, thẻ nền mực đậm `#27293F` "Học tiếp cùng cô", lưới môn học pastel 2 cột kèm minh họa nét mực, danh sách dọc "Bài mới của cô".
+2. **Bộ bài giảng (`View/Course/CourseDetailView.swift`)** — Header nền `#27293F` gọn, nút CTA hồng phấn `#F5B7B8` mở đúng bài đang học dở, danh sách chương thu gọn/mở rộng có số thứ tự tròn.
+3. **Chi tiết bài học (`View/Lesson/LessonDetailView.swift`)** — Thanh điều hướng trên cùng (`Quay lại`, `Bài XX / YY`, `Lưu bài`), khung video 16:9 (`WKWebView` YouTube `youtube-nocookie.com` khi có `videoId` thật), 3 tab `Nội dung | Đề cương | Luyện tập`, xem trước PDF native bằng `PDFKit`, nút `Đánh dấu đã học` tách riêng khỏi thao tác mở bài.
+
+## Cấu trúc thư mục
+
+```text
+EducationApp/
+├── Application/
+│   ├── EducationAppApp.swift       # @main SwiftUI App + NavigationStack
+│   └── LaunchScreen.storyboard     # Màn hình chờ khởi động
+├── Config/
+│   └── AppTheme.swift              # Màu Light/Dark, font, khoảng cách, bo góc Stitch
+├── Enum/
+│   └── LearningEnums.swift         # ContentVisibility, LessonStatus, LessonTab...
+├── Model/
+│   └── LearningModels.swift        # Grade, Subject, Teacher, Course, Chapter, Lesson...
+├── Resource/                       # Tài nguyên đa ngôn ngữ vi/en
+├── Service/
+│   └── LearningRepository.swift    # Giao thức Repository + dữ liệu mẫu + stub URLSession
+├── Singleton/
+│   └── LearningStore.swift         # @MainActor ObservableObject + UserDefaults
+├── Utils/
+│   └── LearningHelpers.swift       # Lấy chữ cái avatar, AccessControl, ProgressHelper
+├── View/
+│   ├── Components/
+│   │   └── StitchComponents.swift  # Avatar, minh họa Canvas, PDFKit, YouTubeEmbed
+│   ├── Home/HomeView.swift
+│   ├── Course/CourseDetailView.swift
+│   └── Lesson/LessonDetailView.swift
+└── Info.plist
 ```
-### Cách 2: Mở trực tiếp bằng XcodeGen (không cần CocoaPods)
-```bash
-cd ios/EducationApp
-xcodegen generate
-open EducationApp.xcodeproj
-```
-(Dự án có sẵn `#if canImport(ObjectMapper)` / `#if canImport(Kingfisher)` nên build xanh cả khi có hoặc không có `pod install`.)
 
-## 3. Chuyển sang API thật
-Mở `EducationApp/Config/AppConfig.swift`, đổi `BuildConfigEnum.dataSourceMode` từ `.mock` sang `.remote` và cập nhật `baseUrl`.
+## Cách mở và chạy trên Xcode
 
-## 4. Lưu ý kiểm thử
-Môi trường tạo mã là Linux container (không có macOS/Xcode), nên chưa chạy `xcodebuild` thực tế. Toàn bộ tệp `.xib` đã được kiểm tra tự động về cấu trúc XML, tính duy nhất của ID và khớp 1–1 với mọi `@IBOutlet`/`@IBAction` trong các file `.swift`.
+1. Yêu cầu **Xcode 15+** trên macOS (target **iOS 16.0+**, **Swift 5.9**).
+2. Sinh file `.xcodeproj`:
+   ```bash
+   cd ios/EducationApp
+   xcodegen generate
+   open EducationApp.xcodeproj
+   ```
+3. Chọn iPhone Simulator (ví dụ iPhone 16) và nhấn **Cmd + R** để chạy, **Cmd + U** để chạy Unit Tests.
+
+> **Lưu ý trung thực:** Mã SwiftUI trong dự án này được viết trên môi trường Linux (không có Xcode/Simulator), vì vậy bạn cần đẩy code lên GitHub để workflow `macos-15` biên dịch hoặc mở bằng Xcode trên macOS để xác nhận compile và runtime.

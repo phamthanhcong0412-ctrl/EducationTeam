@@ -1,41 +1,58 @@
 import React, { useState } from 'react';
 import { CheckCircle2, ChevronDown, ChevronLeft, Play } from 'lucide-react';
 import { useAppState } from '../state/AppStateContext';
-import { CHAPTERS, COURSES, LESSONS, OUTLINES, SUBJECTS, TEACHERS } from '../data/mockCatalog';
-import { getLessonStatus, isLessonAccessibleToStudent } from '../data/domainLogic';
-import { OutlineFormat } from '../models/types';
-import { EmptyStateView } from '../components/DesignSystem';
+import {
+  CHAPTERS,
+  COURSES,
+  LESSONS,
+  SUBJECTS,
+  TEACHERS,
+  getLessonStatus,
+  isLessonAccessible,
+} from '../data/mockCatalog';
 import { getInitials } from '../components/StitchIllustrations';
 
+/**
+ * Màn 2: Bộ bài giảng (tham chiếu trực tiếp Stitch BoBaiGiang.html).
+ * - Header nền mực xanh đậm #27293F gọn gàng, không dùng ảnh bìa lớn.
+ * - Nút chính màu hồng phấn #F5B7B8 mở đúng bài đang học dở (hoặc bài đầu tiên chưa học).
+ * - Danh sách chương có thể mở/thu gọn, đánh số tròn 01, 02, 03... và trạng thái rõ ràng.
+ */
 export function CourseDetailScreen({ courseId }: { courseId: string }) {
   const { state, popRoute, pushRoute } = useAppState();
+  // Lưu trạng thái mở/đóng của từng chương (mặc định mở sẵn)
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   const course = COURSES.find((c) => c.id === courseId);
   if (!course) {
     return (
-      <div className="px-5 py-10">
-        <EmptyStateView
-          title="Không tìm thấy bộ bài giảng"
-          description="Bộ bài giảng này không tồn tại hoặc đã bị gỡ."
-          actionLabel="Quay lại"
-          onAction={popRoute}
-        />
+      <div className="p-6 text-center space-y-4">
+        <p className="font-display font-bold text-[18px]">Không tìm thấy bộ bài giảng</p>
+        <button
+          type="button"
+          onClick={popRoute}
+          className="rounded-full bg-[#27293F] text-white px-5 py-2.5 text-[14px] font-semibold cursor-pointer"
+        >
+          Quay lại Trang chủ
+        </button>
       </div>
     );
   }
 
   const teacher = TEACHERS.find((t) => t.id === course.teacherId);
   const subject = SUBJECTS.find((s) => s.id === course.subjectId);
-  const chapters = CHAPTERS.filter((ch) => ch.courseId === course.id).sort((a, b) => a.order - b.order);
+  const chapters = CHAPTERS.filter((ch) => ch.courseId === course.id).sort(
+    (a, b) => a.order - b.order
+  );
   const accessibleLessons = LESSONS.filter(
-    (l) => l.courseId === course.id && isLessonAccessibleToStudent(l, state.joinedGroupIds)
+    (l) => l.courseId === course.id && isLessonAccessible(l)
   ).sort((a, b) => a.order - b.order);
 
   const completedCount = accessibleLessons.filter(
     (l) => state.progressMap[l.id]?.isCompleted
   ).length;
 
+  // Ưu tiên bài đang học dở, sau đó đến bài chưa hoàn thành đầu tiên
   const inProgressLesson = accessibleLessons
     .filter((l) => getLessonStatus(state.progressMap[l.id]) === 'in_progress')
     .sort(
@@ -49,29 +66,28 @@ export function CourseDetailScreen({ courseId }: { courseId: string }) {
     accessibleLessons.find((l) => !state.progressMap[l.id]?.isCompleted) ||
     accessibleLessons[0];
 
-  const primaryIndex = primaryLesson
-    ? accessibleLessons.findIndex((l) => l.id === primaryLesson.id) + 1
-    : 1;
-  const paddedPrimaryNum = String(primaryIndex).padStart(2, '0');
+  const primaryNum = primaryLesson
+    ? String(accessibleLessons.findIndex((l) => l.id === primaryLesson.id) + 1).padStart(2, '0')
+    : '01';
 
-  let runningNumber = 0;
+  let runningNum = 0;
 
   return (
     <div className="flex flex-col">
-      {/* Compact Ink Navy Header Block matching Stitch BoBaiGiang.html */}
-      <header className="bg-[#27293F] dark:bg-[#1D2036] text-white px-5 sm:px-6 pt-5 pb-6 flex flex-col gap-5 sm:rounded-[18px]">
-        <div className="flex items-center justify-between gap-3">
+      {/* Header nền #27293F */}
+      <header className="bg-[#27293F] dark:bg-[#1D2036] text-white px-5 pt-5 pb-6 flex flex-col gap-5">
+        <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={popRoute}
             aria-label="Quay lại Trang chủ"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white text-[#27293F] hover:opacity-90 transition-opacity cursor-pointer"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white text-[#27293F] hover:opacity-90 cursor-pointer"
           >
             <ChevronLeft size={20} />
           </button>
 
           <span className="font-display font-semibold text-[13px] text-[#F5B7B8]">
-            Lớp {course.gradeId} · {subject?.name || 'Môn học'}
+            Lớp {course.gradeId} · {subject?.name}
           </span>
         </div>
 
@@ -82,23 +98,14 @@ export function CourseDetailScreen({ courseId }: { courseId: string }) {
 
           <div className="flex items-center gap-3">
             {teacher && (
-              <button
-                type="button"
-                onClick={() => pushRoute({ screen: 'teacher', teacherId: teacher.id })}
-                aria-label={`Xem hồ sơ ${teacher.name}`}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F5B7B8] text-[#27293F] font-display font-bold text-[13px] shrink-0 cursor-pointer"
-              >
+              <div className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F5B7B8] text-[#27293F] font-display font-bold text-[13px] shrink-0">
                 {getInitials(teacher.name)}
-              </button>
+              </div>
             )}
             <div className="flex flex-col">
-              <button
-                type="button"
-                onClick={() => teacher && pushRoute({ screen: 'teacher', teacherId: teacher.id })}
-                className="font-display font-bold text-[15px] text-white text-left hover:underline cursor-pointer"
-              >
-                {teacher?.name || 'Giáo viên'}
-              </button>
+              <span className="font-display font-bold text-[15px] text-white">
+                {teacher?.name}
+              </span>
               <span className="text-[12px] font-semibold text-[#D4D4DC] tabular-nums">
                 {accessibleLessons.length} bài học · Đã học {completedCount}/{accessibleLessons.length} bài
               </span>
@@ -111,21 +118,21 @@ export function CourseDetailScreen({ courseId }: { courseId: string }) {
             <button
               type="button"
               onClick={() => pushRoute({ screen: 'lesson', lessonId: primaryLesson.id })}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#F5B7B8] text-[#27293F] px-6 py-3 font-display font-bold text-[15px] min-h-[48px] transition-transform active:scale-[0.98] hover:bg-[#F7C6C7] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#F5B7B8] text-[#27293F] px-6 py-3 font-display font-bold text-[15px] min-h-[48px] active:scale-[0.98] transition-transform cursor-pointer"
             >
               <Play size={16} className="fill-current" />
               <span>
-                {completedCount > 0 || Boolean(inProgressLesson)
-                  ? `Học tiếp bài ${paddedPrimaryNum}`
-                  : `Bắt đầu bài ${paddedPrimaryNum}`}
+                {completedCount > 0 || inProgressLesson
+                  ? `Học tiếp bài ${primaryNum}`
+                  : `Bắt đầu bài ${primaryNum}`}
               </span>
             </button>
           </div>
         )}
       </header>
 
-      {/* Expandable Chapters List with numbered circular badges */}
-      <div className="px-5 sm:px-0 py-6 flex flex-col gap-6">
+      {/* Danh sách chương có thể mở/thu gọn */}
+      <div className="px-5 py-6 flex flex-col gap-6">
         {chapters.map((chapter, chIdx) => {
           const chapterLessons = accessibleLessons.filter((l) => l.chapterId === chapter.id);
           if (chapterLessons.length === 0) return null;
@@ -149,7 +156,7 @@ export function CourseDetailScreen({ courseId }: { courseId: string }) {
                 </div>
                 <ChevronDown
                   size={20}
-                  className={`text-[#5A5D72] dark:text-[#A7ABBE] transition-transform duration-150 shrink-0 ${
+                  className={`text-[#5A5D72] transition-transform duration-150 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -158,32 +165,29 @@ export function CourseDetailScreen({ courseId }: { courseId: string }) {
               {isOpen && (
                 <ul className="divide-y divide-[#E6E6EB] dark:divide-white/10">
                   {chapterLessons.map((lesson) => {
-                    runningNumber += 1;
-                    const displayNum = String(runningNumber).padStart(2, '0');
+                    runningNum += 1;
+                    const displayNum = String(runningNum).padStart(2, '0');
                     const status = getLessonStatus(state.progressMap[lesson.id]);
-                    const outline = lesson.outlineId ? OUTLINES[lesson.outlineId] : undefined;
-
-                    const formats: string[] = [];
-                    if (lesson.youtubeStatus !== 'none') formats.push('Video');
-                    if (outline && outline.format !== OutlineFormat.None) formats.push('Đọc');
-                    if (lesson.exerciseSetId) formats.push('Luyện tập');
-                    const metaText =
-                      formats.length > 0
-                        ? `${formats.join(' & ')}${lesson.durationLabel ? ` · ${lesson.durationLabel}` : ''}`
-                        : lesson.durationLabel || 'Bài học';
-
                     const isActive = status === 'in_progress';
                     const isDone = status === 'completed';
+
+                    const tags: string[] = [];
+                    if (lesson.youtubeStatus !== 'none') tags.push('Video');
+                    if (lesson.outlineId) tags.push('Đọc');
+                    if (lesson.exercises.length > 0) tags.push('Luyện tập');
+                    const meta = `${tags.length > 0 ? tags.join(' & ') : 'Bài học'} · ${
+                      lesson.durationLabel
+                    }`;
 
                     return (
                       <li key={lesson.id} className={isActive ? 'py-1' : ''}>
                         <button
                           type="button"
                           onClick={() => pushRoute({ screen: 'lesson', lessonId: lesson.id })}
-                          className={`w-full flex items-center justify-between gap-3 py-3.5 text-left transition-colors cursor-pointer ${
+                          className={`w-full flex items-center justify-between gap-3 py-3.5 text-left rounded-[14px] transition-colors cursor-pointer ${
                             isActive
-                              ? 'px-3 rounded-[14px] bg-[#FCECEE] dark:bg-[#34252C]'
-                              : 'px-2 rounded-[14px] hover:bg-[#F2F2F4] dark:hover:bg-[#23263B]'
+                              ? 'px-3 bg-[#FCECEE] dark:bg-[#34252C]'
+                              : 'px-2 hover:bg-[#F2F2F4] dark:hover:bg-[#23263B]'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
@@ -193,7 +197,7 @@ export function CourseDetailScreen({ courseId }: { courseId: string }) {
                                   ? 'bg-[#27293F] text-white dark:bg-[#F5B7B8] dark:text-[#27293F]'
                                   : isDone
                                   ? 'bg-[#FCECEE] dark:bg-[#34252C] text-[#27293F] dark:text-[#F5B7B8]'
-                                  : 'bg-[#F2F2F4] dark:bg-[#23263B] text-[#5A5D72] dark:text-[#A7ABBE]'
+                                  : 'bg-[#F2F2F4] dark:bg-[#23263B] text-[#5A5D72]'
                               }`}
                             >
                               {displayNum}
@@ -210,7 +214,7 @@ export function CourseDetailScreen({ courseId }: { courseId: string }) {
                                     : 'text-[#5A5D72] dark:text-[#A7ABBE]'
                                 }`}
                               >
-                                {metaText}
+                                {meta}
                               </span>
                             </div>
                           </div>
@@ -225,7 +229,7 @@ export function CourseDetailScreen({ courseId }: { courseId: string }) {
                               Đang học
                             </span>
                           ) : (
-                            <span className="text-[12px] font-semibold text-[#5A5D72] dark:text-[#A7ABBE] shrink-0">
+                            <span className="text-[12px] font-semibold text-[#5A5D72] shrink-0">
                               Chưa học
                             </span>
                           )}

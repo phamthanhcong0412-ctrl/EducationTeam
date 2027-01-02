@@ -1,77 +1,101 @@
 import XCTest
 @testable import EducationApp
 
+/// Bộ Unit Test kiểm tra logic cốt lõi của ứng dụng "Học cùng cô" (bản 3 màn SwiftUI).
 final class EducationAppTests: XCTestCase {
+    private var testDefaults: UserDefaults!
+    private var suiteName: String!
 
-    func testAccessControlHidesDraftAndRestrictsGroupOnly() {
-        let draft = MockCatalog.lessons.first { $0.publicationStatus == .draft }!
-        let archived = MockCatalog.lessons.first { $0.publicationStatus == .archived }!
-        let groupOnly = MockCatalog.lessons.first { $0.visibility == .groupOnly }!
-        let publicLesson = MockCatalog.lessons.first { $0.visibility == .public && $0.publicationStatus == .published }!
-
-        XCTAssertFalse(AccessControl.isAccessible(draft, joinedGroupIds: ["group-grade3-a"]))
-        XCTAssertFalse(AccessControl.isAccessible(archived, joinedGroupIds: ["group-grade3-a"]))
-        XCTAssertTrue(AccessControl.isAccessible(publicLesson, joinedGroupIds: []))
-
-        XCTAssertFalse(AccessControl.isAccessible(groupOnly, joinedGroupIds: []))
-        XCTAssertTrue(AccessControl.isAccessible(groupOnly, joinedGroupIds: ["group-grade3-a"]))
+    override func setUp() {
+        super.setUp()
+        suiteName = "com.education.app.tests.\(UUID().uuidString)"
+        testDefaults = UserDefaults(suiteName: suiteName)
     }
 
-    func testLearningServiceFiltersLessons() {
-        let expectation = expectation(description: "Filter Grade 3 math lessons")
-        LearningStore.shared.simulationMode = .normal
-        LearningService.getLessons(
-            filter: LessonFilter(query: "Bảng nhân 6", gradeId: 3, subjectId: "math"),
-            joinedGroupIds: [],
-            complete: { lessons in
-                XCTAssertEqual(lessons.count, 1)
-                XCTAssertEqual(lessons.first?.id, "lesson-g3-math-1")
-                expectation.fulfill()
-            },
-            error: { err in
-                XCTFail("Unexpected error: \(err)")
-            }
+    override func tearDown() {
+        testDefaults.removePersistentDomain(forName: suiteName)
+        testDefaults = nil
+        suiteName = nil
+        super.tearDown()
+    }
+
+    func testInitialsHelper() {
+        XCTAssertEqual(LearningHelpers.initials(from: "Gia Bảo"), "GB")
+        XCTAssertEqual(LearningHelpers.initials(from: "Cô Minh Anh"), "MA")
+        XCTAssertEqual(LearningHelpers.initials(from: "Thầy Nam"), "N")
+        XCTAssertEqual(LearningHelpers.initials(from: ""), "HC")
+    }
+
+    func testPaddedNumber() {
+        XCTAssertEqual(LearningHelpers.paddedNumber(1), "01")
+        XCTAssertEqual(LearningHelpers.paddedNumber(12), "12")
+        XCTAssertEqual(LearningHelpers.paddedNumber(0), "00")
+    }
+
+    func testAccessControlFiltersDraftAndGroupOnlyLessons() {
+        let base = MockLearningRepository.makeSampleCatalog().lessons[0]
+
+        let draft = Lesson(
+            id: "draft-1", courseId: base.courseId, chapterId: base.chapterId, teacherId: base.teacherId,
+            gradeId: 4, subjectId: "math", order: 1, title: "Nháp", summary: "",
+            detailParagraph: nil, keyTakeaway: nil, durationLabel: "5 phút",
+            youtubeVideoId: nil, youtubeStatus: .none, youtubeNote: nil, outlineId: nil,
+            attachments: [], exercises: [], visibility: .isPublic, publicationStatus: .draft, allowedGroupIds: []
         )
-        waitForExpectations(timeout: 2)
+        XCTAssertFalse(AccessControl.isAccessible(draft))
+
+        let groupOnly = Lesson(
+            id: "grp-1", courseId: base.courseId, chapterId: base.chapterId, teacherId: base.teacherId,
+            gradeId: 4, subjectId: "math", order: 2, title: "Nhóm riêng", summary: "",
+            detailParagraph: nil, keyTakeaway: nil, durationLabel: "5 phút",
+            youtubeVideoId: nil, youtubeStatus: .none, youtubeNote: nil, outlineId: nil,
+            attachments: [], exercises: [], visibility: .groupOnly, publicationStatus: .published, allowedGroupIds: ["g-4a"]
+        )
+        XCTAssertFalse(AccessControl.isAccessible(groupOnly, joinedGroupIds: []))
+        XCTAssertTrue(AccessControl.isAccessible(groupOnly, joinedGroupIds: ["g-4a"]))
     }
 
-    func testExerciseGradingAndTwoWrongHint() {
-        let questions = MockCatalog.exercises["exercise-g3-math-1"]!
-        let session = ExerciseGradingSession(questions: questions)
-
-        session.selectOption("36")
-        XCTAssertFalse(session.checkAnswer())
-        XCTAssertFalse(session.shouldShowHint)
-
-        session.selectOption("48")
-        XCTAssertFalse(session.checkAnswer())
-        XCTAssertTrue(session.shouldShowHint)
-
-        session.selectOption("42")
-        XCTAssertTrue(session.checkAnswer())
-        XCTAssertEqual(session.firstTryCorrectCount, 0)
-        XCTAssertEqual(session.reviewTopics, ["Bảng nhân 6"])
+    func testProgressHelperStatusMapping() {
+        XCTAssertEqual(ProgressHelper.status(for: nil), .notStarted)
+        XCTAssertEqual(
+            ProgressHelper.status(for: LessonProgress(lessonId: "a", videoProgress: 0.5, isCompleted: false, updatedAt: Date())),
+            .inProgress
+        )
+        XCTAssertEqual(
+            ProgressHelper.status(for: LessonProgress(lessonId: "a", videoProgress: 1.0, isCompleted: true, updatedAt: Date())),
+            .completed
+        )
     }
 
-    func testGuestToStudentProgressMergePreservesCompletionAndHigherProgress() {
-        let older = Date(timeIntervalSince1970: 1_000)
-        let newer = Date(timeIntervalSince1970: 2_000)
+    @MainActor
+    func testInitialSeedMatchesStitchAndGradeSwitchPreservesHistory() {
+        let store = LearningStore(defaults: testDefaults, storageKey: "test_seed")
 
-        let guest: [String: LessonProgress] = [
-            "lesson-g3-math-1": LessonProgress(lessonId: "lesson-g3-math-1", videoPositionSeconds: 120, videoProgress: 0.6, isCompleted: true, updatedAt: newer, bestExerciseScore: 5, totalExercises: 5),
-            "lesson-g1-math-1": LessonProgress(lessonId: "lesson-g1-math-1", videoPositionSeconds: 30, videoProgress: 0.2, isCompleted: false, updatedAt: newer)
-        ]
-        let account: [String: LessonProgress] = [
-            "lesson-g3-math-1": LessonProgress(lessonId: "lesson-g3-math-1", videoPositionSeconds: 60, videoProgress: 0.3, isCompleted: false, updatedAt: older, bestExerciseScore: 3, totalExercises: 5),
-            "lesson-g3-math-2": LessonProgress(lessonId: "lesson-g3-math-2", videoPositionSeconds: 180, videoProgress: 0.8, isCompleted: true, updatedAt: older)
-        ]
+        XCTAssertEqual(store.profile.gradeId, 4)
+        XCTAssertEqual(store.lessonStatus(for: "les-m4-1"), .completed)
+        XCTAssertEqual(store.lessonStatus(for: "les-m4-2"), .completed)
+        XCTAssertEqual(store.lessonStatus(for: "les-m4-3"), .inProgress)
+        XCTAssertTrue(store.savedLessonIds.contains("les-m4-3"))
 
-        let merged = ProgressMerger.merge(guest: guest, account: account)
-        XCTAssertEqual(merged.count, 3)
-        XCTAssertEqual(merged["lesson-g3-math-1"]?.isCompleted, true)
-        XCTAssertEqual(merged["lesson-g3-math-1"]?.videoProgress, 0.6)
-        XCTAssertEqual(merged["lesson-g3-math-1"]?.bestExerciseScore, 5)
-        XCTAssertEqual(merged["lesson-g3-math-2"]?.isCompleted, true)
-        XCTAssertNotNil(merged["lesson-g1-math-1"])
+        // Đổi sang lớp 2 không được làm mất tiến độ hay bài đã lưu
+        store.setGrade(2)
+        XCTAssertEqual(store.profile.gradeId, 2)
+        XCTAssertEqual(store.lessonStatus(for: "les-m4-1"), .completed)
+        XCTAssertTrue(store.savedLessonIds.contains("les-m4-3"))
+    }
+
+    @MainActor
+    func testMarkOpenedDoesNotAutoCompleteAndToggleWorks() {
+        let store = LearningStore(defaults: testDefaults, storageKey: "test_toggle")
+
+        XCTAssertEqual(store.lessonStatus(for: "les-m4-4"), .notStarted)
+        store.markOpened("les-m4-4")
+        XCTAssertEqual(store.lessonStatus(for: "les-m4-4"), .inProgress)
+
+        store.toggleCompleted("les-m4-4")
+        XCTAssertEqual(store.lessonStatus(for: "les-m4-4"), .completed)
+
+        store.toggleCompleted("les-m4-4")
+        XCTAssertEqual(store.lessonStatus(for: "les-m4-4"), .inProgress)
     }
 }

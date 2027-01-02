@@ -2,7 +2,7 @@ name: EducationApp
 options:
   bundleIdPrefix: com.education
   deploymentTarget:
-    iOS: "15.0"
+    iOS: "16.0"
   developmentLanguage: vi
 settings:
   base:
@@ -12,7 +12,7 @@ targets:
   EducationApp:
     type: application
     platform: iOS
-    deploymentTarget: "15.0"
+    deploymentTarget: "16.0"
     sources:
       - path: EducationApp
         excludes:
@@ -28,7 +28,7 @@ targets:
   EducationAppTests:
     type: bundle.unit-test
     platform: iOS
-    deploymentTarget: "15.0"
+    deploymentTarget: "16.0"
     sources:
       - path: EducationAppTests
     dependencies:

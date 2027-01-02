@@ -1,103 +1,76 @@
-export enum GradeBand {
-  Early = 'EARLY',   // Lớp 1–2
-  Middle = 'MIDDLE', // Lớp 3–4
-  Upper = 'UPPER',   // Lớp 5–6
-}
+/**
+ * Định nghĩa các kiểu dữ liệu cốt lõi cho ứng dụng "Học cùng cô" (3 màn hình chính).
+ * Quan hệ dữ liệu: Teacher → Course → Chapter → Lesson.
+ */
 
+/** Trạng thái hiển thị công khai hoặc giới hạn theo nhóm học */
 export enum ContentVisibility {
   Public = 'public',
   GroupOnly = 'groupOnly',
 }
 
+/** Trạng thái xuất bản bài học (bài nháp/đã lưu trữ sẽ ẩn với học sinh) */
 export enum PublicationStatus {
   Draft = 'draft',
   Published = 'published',
   Archived = 'archived',
 }
 
+/** Định dạng đề cương bài học */
 export enum OutlineFormat {
   Structured = 'structured',
   PDF = 'pdf',
-  Docx = 'docx',
   None = 'none',
 }
 
-export enum ExerciseType {
-  MultipleChoice = 'multipleChoice',
-  TrueFalse = 'trueFalse',
-  Matching = 'matching',
-}
+/** Trạng thái video YouTube (không bao giờ giả tạo mã videoId) */
+export type YouTubeStatus = 'embeddable' | 'unavailable' | 'not_linked' | 'none';
 
-export enum UserRole {
-  Guest = 'guest',
-  Student = 'student',
-}
+/** Trạng thái học tập hiển thị trên từng bài học */
+export type LessonStatus = 'not_started' | 'in_progress' | 'completed';
 
-export enum NetworkSimulationMode {
-  Normal = 'normal',
-  Slow = 'slow',
-  Offline = 'offline',
-  Error = 'error',
-}
-
+/** Thông tin khối lớp (Lớp 1 đến Lớp 6) */
 export interface Grade {
-  id: number; // 1..6
+  id: number;
   label: string;
-  band: GradeBand;
-  subtitle: string;
 }
 
+/** Thông tin môn học */
 export interface Subject {
   id: string;
   name: string;
   shortName: string;
   gradeIds: number[];
-  iconName: 'calculator' | 'book' | 'globe' | 'leaf' | 'languages' | 'compass';
-  accentColor: string;
 }
 
+/** Thông tin giáo viên */
 export interface Teacher {
   id: string;
   name: string;
-  title: string;
-  avatarURL: string;
   bio: string;
   subjectIds: string[];
   gradeIds: number[];
-  isPrimary: boolean;
 }
 
+/** Bộ bài giảng thuộc một môn và một khối lớp */
 export interface Course {
   id: string;
   teacherId: string;
+  subjectId: string;
+  gradeId: number;
   title: string;
   description: string;
-  coverURL?: string;
-  coverTheme: 'math' | 'vietnamese' | 'science' | 'english' | 'history';
-  gradeId: number;
-  subjectId: string;
-  chapterIds: string[];
 }
 
+/** Chương học nằm trong một bộ bài giảng */
 export interface Chapter {
   id: string;
   courseId: string;
-  title: string;
   order: number;
-  lessonIds: string[];
-}
-
-export interface Attachment {
-  id: string;
   title: string;
-  fileURL: string;
-  mimeType: string;
-  fileSize: string;
-  allowDownload: boolean;
-  isBrokenDemo?: boolean;
-  pages?: PDFPageContent[];
 }
 
+/** Nội dung trang PDF minh họa cho trình đọc tài liệu */
 export interface PDFPageContent {
   pageNumber: number;
   heading: string;
@@ -105,43 +78,44 @@ export interface PDFPageContent {
   callout?: string;
 }
 
-export interface StructuredOutlineSection {
+/** File đính kèm của bài học (PDF hoặc tài liệu đọc) */
+export interface Attachment {
+  id: string;
+  title: string;
+  mimeType: string;
+  fileSize: string;
+  allowDownload: boolean;
+  pages?: PDFPageContent[];
+}
+
+/** Một mục trong đề cương có cấu trúc */
+export interface OutlineSection {
   heading: string;
   bullets: string[];
   example?: string;
 }
 
+/** Đề cương bài học (dạng cấu trúc native hoặc PDF) */
 export interface Outline {
   id: string;
   title: string;
   format: OutlineFormat;
-  structuredContent?: StructuredOutlineSection[];
-  fileURL?: string;
+  sections?: OutlineSection[];
   pdfPages?: PDFPageContent[];
   fileSize?: string;
   allowDownload?: boolean;
 }
 
-export interface MatchingPair {
-  id: string;
-  left: string;
-  right: string;
-}
-
+/** Câu hỏi luyện tập trắc nghiệm đơn giản gắn với bài học */
 export interface Exercise {
   id: string;
-  lessonId: string;
-  type: ExerciseType;
-  prompt: string;
-  options?: string[];
-  matchingPairs?: MatchingPair[];
-  correctAnswer: string; // For multipleChoice/trueFalse: exact option string; for matching: 'matched'
+  question: string;
+  options: string[];
+  correctIndex: number;
   explanation: string;
-  hint: string;
-  order: number;
-  topicTag: string;
 }
 
+/** Bài học chi tiết */
 export interface Lesson {
   id: string;
   courseId: string;
@@ -149,66 +123,37 @@ export interface Lesson {
   teacherId: string;
   gradeId: number;
   subjectId: string;
+  order: number;
   title: string;
   summary: string;
-  objectives: string[];
-  thumbnailURL?: string;
-  coverTheme: 'math' | 'vietnamese' | 'science' | 'english' | 'history';
+  /** Đoạn nội dung thứ 2 trình bày theo kiểu trang đọc */
+  detailParagraph?: string;
+  /** Ghi nhớ ngắn hiển thị ở khối gạch dọc */
+  keyTakeaway?: string;
+  durationLabel: string;
   youtubeVideoId?: string;
-  youtubeStatus: 'embeddable' | 'unavailable' | 'not_linked' | 'none';
+  youtubeStatus: YouTubeStatus;
   youtubeNote?: string;
-  durationLabel?: string;
   outlineId?: string;
   attachments: Attachment[];
-  exerciseSetId?: string;
+  exercises: Exercise[];
   visibility: ContentVisibility;
-  allowedGroupIds: string[];
   publicationStatus: PublicationStatus;
-  publishedAt: string;
-  order: number;
-  audioGuideText?: string;
+  allowedGroupIds: string[];
 }
 
+/** Tiến độ học tập của học sinh theo từng bài học */
 export interface LessonProgress {
   lessonId: string;
-  videoPositionSeconds: number;
-  videoProgress: number; // 0..1
+  /** Tỉ lệ đã xem video (0..1) — tách riêng khỏi trạng thái đã hoàn thành */
+  videoProgress: number;
+  /** Chỉ chuyển sang true khi học sinh chủ động bấm "Đánh dấu đã học" */
   isCompleted: boolean;
   updatedAt: string;
-  bestExerciseScore?: number;
-  totalExercises?: number;
 }
 
+/** Hồ sơ học sinh lưu cục bộ */
 export interface StudentProfile {
-  id: string;
   displayName: string;
-  avatarId: string;
   gradeId: number;
-  favoriteSubjectIds: string[];
-  role: UserRole;
-  accountEmail?: string;
-}
-
-export interface StudyGroup {
-  id: string;
-  inviteCode: string;
-  teacherId: string;
-  name: string;
-  gradeId: number;
-  description: string;
-  isExpired?: boolean;
-}
-
-export interface AppSettings {
-  theme: 'light' | 'dark';
-  textScale: number; // 0.9, 1, 1.12, 1.25
-  soundEnabled: boolean;
-  reduceMotion: boolean;
-  networkMode: NetworkSimulationMode;
-}
-
-export function getGradeBand(gradeId: number): GradeBand {
-  if (gradeId <= 2) return GradeBand.Early;
-  if (gradeId <= 4) return GradeBand.Middle;
-  return GradeBand.Upper;
 }
