@@ -3,43 +3,64 @@
 
 @layer base {
   :root {
-    --color-primary: #4F63E6;
-    --color-primary-hover: #3F52D6;
-    --color-secondary: #22A99A;
-    --color-accent: #FFCB66;
-    --color-bg: #F7F8FC;
+    --color-primary: #27293F;
+    --color-primary-hover: #1D1F32;
+    --color-secondary: #F5B7B8;
+    --color-tertiary: #8DE2B8;
+    --color-butter: #F9E368;
+    --color-sky: #AEE0ED;
+    --color-coral: #F26D5B;
+    --color-tint-blush: #FCECEE;
+    --color-tint-sand: #FEF8D4;
+    --color-tint-mint: #E3F7ED;
+    --color-tint-sky: #E6F5FA;
+    --color-bg: #FFFFFF;
     --color-surface: #FFFFFF;
-    --color-surface-subtle: #EFF2FA;
-    --color-text-primary: #202640;
-    --color-text-secondary: #687089;
-    --color-border: rgba(32, 38, 64, 0.08);
+    --color-surface-low: #F2F2F4;
+    --color-surface-high: #E8E8EC;
+    --color-text-primary: #27293F;
+    --color-text-secondary: #5A5D72;
+    --color-outline: #D4D4DC;
+    --color-border: #E6E6EB;
     --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     --text-scale: 1;
   }
 
   .dark {
-    --color-primary: #6D7EF2;
-    --color-primary-hover: #8190F7;
-    --color-secondary: #34C4B4;
-    --color-accent: #F5BF53;
-    --color-bg: #111524;
-    --color-surface: #1A2035;
-    --color-surface-subtle: #232A45;
-    --color-text-primary: #F3F5FD;
-    --color-text-secondary: #A5AEC8;
-    --color-border: rgba(243, 245, 253, 0.1);
+    --color-primary: #F5B7B8;
+    --color-primary-hover: #F7C7C8;
+    --color-secondary: #F5B7B8;
+    --color-tertiary: #8DE2B8;
+    --color-butter: #F9E368;
+    --color-sky: #AEE0ED;
+    --color-coral: #F26D5B;
+    --color-tint-blush: #34252C;
+    --color-tint-sand: #312E1F;
+    --color-tint-mint: #1D3028;
+    --color-tint-sky: #1E2E36;
+    --color-bg: #141625;
+    --color-surface: #1C1F33;
+    --color-surface-low: #23263B;
+    --color-surface-high: #2E324C;
+    --color-text-primary: #F4F4F8;
+    --color-text-secondary: #A7ABBE;
+    --color-outline: #3B3F5A;
+    --color-border: rgba(244, 244, 248, 0.1);
   }
 
   html {
     font-family: var(--font-body);
     font-size: calc(16px * var(--text-scale));
     scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
 
   .reduce-motion *,
@@ -58,4 +79,12 @@
 
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

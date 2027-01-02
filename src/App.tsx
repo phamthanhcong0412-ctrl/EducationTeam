@@ -11,9 +11,9 @@ import { CourseDetailScreen } from './features/CourseDetailScreen';
 import { LessonDetailScreen } from './features/LessonDetailScreen';
 import { ExerciseScreen } from './features/ExerciseScreen';
 import { JoinGroupScreen } from './features/JoinGroupScreen';
-import { StudentAvatar } from './components/StudentAvatar';
+import { getInitials } from './components/StitchIllustrations';
 
-const TABS: Array<{ key: TabKey; label: string; icon: React.ComponentType<{ size?: number }> }> = [
+const TABS: Array<{ key: TabKey; label: string; icon: React.ComponentType<{ size?: number; strokeWidth?: number }> }> = [
   { key: 'home', label: 'Trang chủ', icon: Home },
   { key: 'explore', label: 'Khám phá', icon: Compass },
   { key: 'library', label: 'Thư viện', icon: Bookmark },
@@ -70,37 +70,36 @@ function AppShell() {
 
   const currentStack = navStacks[activeTab];
   const currentRoute = currentStack[currentStack.length - 1];
+  const isFullBleedMobileHeader = currentRoute.screen === 'course' || currentRoute.screen === 'lesson';
 
   const handleTabPress = (tabKey: TabKey) => {
     if (tabKey === activeTab) {
-      // iOS native behavior: tapping active tab pops to root of that tab
       resetTabToRoot(tabKey);
     } else {
-      // Preserves independent navigation stack per tab
       setActiveTab(tabKey);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] dark:bg-[#111524] text-[#202640] dark:text-[#F3F5FD] flex">
-      {/* iPad / Desktop Adaptive Sidebar (matches iPadOS TabView / Split Navigation) */}
-      <aside className="hidden md:flex md:flex-col md:w-64 lg:w-72 shrink-0 bg-white dark:bg-[#1A2035] border-r border-[#202640]/8 dark:border-white/10 sticky top-0 h-screen p-5 justify-between">
+    <div className="min-h-screen bg-white dark:bg-[#141625] text-[#27293F] dark:text-[#F4F4F8] flex">
+      {/* Desktop / iPad Sidebar aligned with Stitch #27293F ink + #F5B7B8 blush */}
+      <aside className="hidden md:flex md:flex-col md:w-64 shrink-0 bg-white dark:bg-[#191C2E] border-r border-[#E6E6EB] dark:border-white/10 sticky top-0 h-screen p-5 justify-between">
         <div className="space-y-8">
-          <div className="flex items-center gap-3 px-2">
-            <div className="w-10 h-10 rounded-2xl bg-[#4F63E6] text-white flex items-center justify-center font-display font-extrabold text-lg">
+          <div className="flex items-center gap-3 px-1">
+            <div className="w-10 h-10 rounded-full bg-[#27293F] dark:bg-[#F5B7B8] text-white dark:text-[#27293F] flex items-center justify-center font-display font-extrabold text-base shrink-0">
               H
             </div>
             <div>
-              <div className="font-display font-bold text-lg text-[#202640] dark:text-[#F3F5FD] leading-none">
+              <div className="font-display font-bold text-[1.06rem] text-[#27293F] dark:text-[#F4F4F8] leading-none">
                 Học cùng cô
               </div>
-              <div className="text-xs text-[#687089] dark:text-[#A5AEC8] mt-1">
+              <div className="text-xs text-[#5A5D72] dark:text-[#A7ABBE] mt-1">
                 Lớp {state.profile.gradeId} · Học sinh
               </div>
             </div>
           </div>
 
-          <nav aria-label="Điều hướng chính" className="space-y-1.5">
+          <nav aria-label="Điều hướng chính" className="space-y-1">
             {TABS.map((tab) => {
               const active = tab.key === activeTab;
               const Icon = tab.icon;
@@ -110,13 +109,13 @@ function AppShell() {
                   type="button"
                   onClick={() => handleTabPress(tab.key)}
                   aria-current={active ? 'page' : undefined}
-                  className={`w-full min-h-[48px] px-4 rounded-2xl flex items-center gap-3.5 text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`w-full min-h-[46px] px-3.5 rounded-xl flex items-center gap-3 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-[#4F63E6] text-white shadow-sm shadow-[#4F63E6]/25'
-                      : 'text-[#687089] dark:text-[#A5AEC8] hover:bg-[#F7F8FC] dark:hover:bg-[#232A45] hover:text-[#202640] dark:hover:text-white'
+                      ? 'bg-[#27293F] text-white dark:bg-[#F5B7B8] dark:text-[#27293F]'
+                      : 'text-[#5A5D72] dark:text-[#A7ABBE] hover:bg-[#F2F2F4] dark:hover:bg-[#23263B] hover:text-[#27293F] dark:hover:text-white'
                   }`}
                 >
-                  <Icon size={20} />
+                  <Icon size={19} strokeWidth={active ? 2.2 : 1.8} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -124,37 +123,45 @@ function AppShell() {
           </nav>
         </div>
 
-        {/* Quiet Student Card at bottom of sidebar */}
+        {/* Quiet Student Row */}
         <button
           type="button"
           onClick={() => setActiveTab('profile')}
-          className="p-3 rounded-2xl bg-[#F7F8FC] dark:bg-[#232A45] flex items-center gap-3 text-left hover:opacity-90 transition-opacity cursor-pointer"
+          className="p-2.5 rounded-xl bg-[#F2F2F4] dark:bg-[#23263B] flex items-center gap-3 text-left hover:bg-[#E8E8EC] dark:hover:bg-[#2E324C] transition-colors cursor-pointer"
         >
-          <StudentAvatar avatarId={state.profile.avatarId} size={40} />
+          <div className="w-9 h-9 rounded-full bg-[#F5B7B8] text-[#27293F] font-display font-bold text-xs flex items-center justify-center shrink-0">
+            {getInitials(state.profile.displayName)}
+          </div>
           <div className="min-w-0">
-            <div className="font-semibold text-sm text-[#202640] dark:text-[#F3F5FD] truncate">
+            <div className="font-semibold text-sm text-[#27293F] dark:text-[#F4F4F8] truncate">
               {state.profile.displayName}
             </div>
-            <div className="text-xs text-[#687089] dark:text-[#A5AEC8]">
-              Khối Lớp {state.profile.gradeId}
+            <div className="text-xs text-[#5A5D72] dark:text-[#A7ABBE]">
+              Lớp {state.profile.gradeId}
             </div>
           </div>
         </button>
       </aside>
 
-      {/* Main Content Area (generous desktop width + mobile thumb-safe bottom spacing) */}
+      {/* Main Content Area */}
       <main className="flex-1 min-w-0">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-24 md:pb-10">
+        <div
+          className={`max-w-3xl lg:max-w-4xl mx-auto ${
+            isFullBleedMobileHeader
+              ? 'px-0 sm:px-6 pt-0 sm:pt-6 pb-24 md:pb-10'
+              : 'px-5 sm:px-6 pt-6 pb-24 md:pb-10'
+          }`}
+        >
           <RouteRenderer tab={activeTab} route={currentRoute} />
         </div>
       </main>
 
-      {/* Mobile Fixed 4-Tab Bottom Navigation Bar (under 15% mobile sticky cap) */}
+      {/* Mobile Fixed 4-Tab Bottom Bar matching Stitch */}
       <nav
         aria-label="Thanh điều hướng dưới cùng"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/92 dark:bg-[#1A2035]/92 backdrop-blur-md border-t border-[#202640]/8 dark:border-white/10 pb-safe"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#1C1F33] border-t border-[#E6E6EB] dark:border-white/10 pb-safe"
       >
-        <div className="grid grid-cols-4 h-16 items-center">
+        <div className="grid grid-cols-4 h-16 items-center max-w-md mx-auto">
           {TABS.map((tab) => {
             const active = tab.key === activeTab;
             const Icon = tab.icon;
@@ -166,12 +173,12 @@ function AppShell() {
                 aria-current={active ? 'page' : undefined}
                 className={`min-h-[48px] flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors ${
                   active
-                    ? 'text-[#4F63E6] dark:text-[#8190F7]'
-                    : 'text-[#687089] dark:text-[#A5AEC8]'
+                    ? 'text-[#27293F] dark:text-[#F5B7B8]'
+                    : 'text-[#5A5D72] dark:text-[#A7ABBE]'
                 }`}
               >
-                <Icon size={22} />
-                <span className="text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                <Icon size={21} strokeWidth={active ? 2.2 : 1.8} />
+                <span className={`text-[12px] leading-tight whitespace-nowrap ${active ? 'font-bold' : 'font-medium'}`}>
                   {tab.label}
                 </span>
               </button>

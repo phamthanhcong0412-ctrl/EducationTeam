@@ -87,7 +87,9 @@ export function GradeSelector({ selectedGradeId, onSelect, compact = false }: Gr
     <div
       role="radiogroup"
       aria-label="Chọn khối lớp từ lớp 1 đến lớp 6"
-      className={`flex items-center gap-2 overflow-x-auto pb-1 ${compact ? '' : 'flex-wrap'}`}
+      className={`inline-flex items-center gap-1 p-1 rounded-2xl bg-[#ECEFF7] dark:bg-[#1B2238] overflow-x-auto max-w-full no-scrollbar ${
+        compact ? '' : 'flex-wrap'
+      }`}
     >
       {GRADES.map((g) => {
         const active = g.id === selectedGradeId;
@@ -98,10 +100,10 @@ export function GradeSelector({ selectedGradeId, onSelect, compact = false }: Gr
             role="radio"
             aria-checked={active}
             onClick={() => onSelect(g.id)}
-            className={`min-h-[44px] px-4 rounded-2xl font-semibold text-sm whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F63E6] ${
+            className={`min-h-[38px] px-3.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4458DC] ${
               active
-                ? 'bg-[#4F63E6] text-white shadow-sm'
-                : 'bg-white dark:bg-[#1A2035] text-[#202640] dark:text-[#F3F5FD] border border-[#202640]/10 dark:border-white/10 hover:border-[#4F63E6]/50'
+                ? 'bg-white dark:bg-[#2A3352] text-[#1B2138] dark:text-[#F2F4FC] shadow-sm'
+                : 'text-[#5F6882] dark:text-[#A1ABC4] hover:text-[#1B2138] dark:hover:text-white'
             }`}
           >
             {g.label}
@@ -138,39 +140,89 @@ interface SubjectCardProps {
   onClick: () => void;
 }
 
+const SUBJECT_TONES: Record<
+  string,
+  { surface: string; iconBg: string; iconText: string; cover: string }
+> = {
+  math: {
+    surface: 'bg-[#EEF1FB] dark:bg-[#1D2542] hover:bg-[#E5EAFA] dark:hover:bg-[#242E52]',
+    iconBg: 'bg-[#4458DC]/12 dark:bg-[#7282F4]/20',
+    iconText: 'text-[#3B4ED1] dark:text-[#98A4FB]',
+    cover: '/src/assets/images/cover_math_editorial_1798847455253.jpg',
+  },
+  vietnamese: {
+    surface: 'bg-[#EAF5F3] dark:bg-[#16302E] hover:bg-[#DFF0ED] dark:hover:bg-[#1C3B38]',
+    iconBg: 'bg-[#1E9C8E]/14 dark:bg-[#34C4B4]/20',
+    iconText: 'text-[#157D72] dark:text-[#66DCCE]',
+    cover: '/src/assets/images/cover_vietnamese_editorial_1798847451076.jpg',
+  },
+  literature: {
+    surface: 'bg-[#EAF5F3] dark:bg-[#16302E] hover:bg-[#DFF0ED] dark:hover:bg-[#1C3B38]',
+    iconBg: 'bg-[#1E9C8E]/14 dark:bg-[#34C4B4]/20',
+    iconText: 'text-[#157D72] dark:text-[#66DCCE]',
+    cover: '/src/assets/images/cover_vietnamese_editorial_1798847451076.jpg',
+  },
+  english: {
+    surface: 'bg-[#FAF1EA] dark:bg-[#33231D] hover:bg-[#F4E6DA] dark:hover:bg-[#3F2B24]',
+    iconBg: 'bg-[#DF7356]/15 dark:bg-[#F08E73]/20',
+    iconText: 'text-[#B95237] dark:text-[#F4A18A]',
+    cover: '/src/assets/images/cover_english_editorial_1798847453429.jpg',
+  },
+  science: {
+    surface: 'bg-[#ECF6F1] dark:bg-[#17302A] hover:bg-[#E1F0E8] dark:hover:bg-[#1E3D35]',
+    iconBg: 'bg-[#2A9D8F]/14 dark:bg-[#49C2B3]/20',
+    iconText: 'text-[#1D7A6E] dark:text-[#6FD8CA]',
+    cover: '/src/assets/images/cover_science_editorial_1798847453239.jpg',
+  },
+  'social-studies': {
+    surface: 'bg-[#FBF4E4] dark:bg-[#31291A] hover:bg-[#F5EBD2] dark:hover:bg-[#3D3321]',
+    iconBg: 'bg-[#D98A2B]/15 dark:bg-[#F5BF53]/20',
+    iconText: 'text-[#9F6111] dark:text-[#F7C96B]',
+    cover: '/src/assets/images/hero_study_banner_1798847451433.jpg',
+  },
+};
+
 export function SubjectCard({ subject, lessonCount, gradeBand, onClick }: SubjectCardProps) {
   const isEarly = gradeBand === GradeBand.Early;
+  const isUpper = gradeBand === GradeBand.Upper;
+  const tone = SUBJECT_TONES[subject.id] || SUBJECT_TONES.math;
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`group text-left bg-white dark:bg-[#1A2035] border border-[#202640]/8 dark:border-white/10 rounded-3xl transition-all duration-150 hover:border-[#4F63E6]/40 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F63E6] cursor-pointer ${
-        isEarly ? 'p-5 min-h-[124px]' : 'p-4 min-h-[104px]'
-      } flex flex-col justify-between gap-3`}
+      className={`group text-left rounded-3xl transition-all duration-150 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4458DC] cursor-pointer flex ${
+        isEarly
+          ? 'p-5 min-h-[126px] flex-col justify-between gap-4'
+          : isUpper
+          ? 'px-4 py-3.5 min-h-[76px] items-center gap-3.5'
+          : 'p-4 min-h-[106px] flex-col justify-between gap-3'
+      } ${tone.surface}`}
     >
       <div
-        className="w-11 h-11 rounded-2xl flex items-center justify-center text-white shrink-0"
-        style={{ backgroundColor: subject.accentColor }}
+        className={`rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${
+          isEarly ? 'w-12 h-12' : 'w-10 h-10'
+        } ${tone.iconBg} ${tone.iconText}`}
       >
-        <SubjectIcon name={subject.iconName} size={isEarly ? 24 : 21} />
+        <SubjectIcon name={subject.iconName} size={isEarly ? 24 : 20} />
       </div>
-      <div>
+      <div className="min-w-0">
         <div
-          className={`font-display font-bold text-[#202640] dark:text-[#F3F5FD] leading-snug ${
-            isEarly ? 'text-lg' : 'text-base'
+          className={`font-display font-bold text-[#1B2138] dark:text-[#F2F4FC] leading-snug truncate ${
+            isEarly ? 'text-lg' : 'text-[0.98rem]'
           }`}
         >
           {subject.name}
         </div>
-        <div className="text-xs text-[#687089] dark:text-[#A5AEC8] mt-0.5 tabular-nums">
-          {lessonCount} bài học
+        <div className="text-xs text-[#5F6882] dark:text-[#A1ABC4] mt-0.5 tabular-nums">
+          {lessonCount > 0 ? `${lessonCount} bài giảng` : 'Đang cập nhật'}
         </div>
       </div>
     </button>
   );
 }
 
-/* Resilient Image with Zero-Broken-Image fallback */
+/* Resilient Image mapped to curated flat-editorial illustrations */
 export function CoverArtwork({
   src,
   alt,
@@ -184,18 +236,20 @@ export function CoverArtwork({
 }) {
   const [failed, setFailed] = useState(false);
 
-  const palette = {
-    math: 'from-[#E8ECFF] to-[#D8E2FF] dark:from-[#26305A] dark:to-[#1E2547] text-[#4F63E6] dark:text-[#96A4FA]',
-    vietnamese: 'from-[#E2F6F3] to-[#CCEFE9] dark:from-[#1B3D3A] dark:to-[#172F2E] text-[#22A99A] dark:text-[#56D4C6]',
-    science: 'from-[#E4F4EE] to-[#D2ECE2] dark:from-[#1D3B32] dark:to-[#162C26] text-[#2A9D8F] dark:text-[#5AD2C3]',
-    english: 'from-[#FFF1E6] to-[#FFE2CC] dark:from-[#432B24] dark:to-[#32201C] text-[#D96B4F] dark:text-[#F59B82]',
-    history: 'from-[#FFF5DC] to-[#FDE8B4] dark:from-[#41351D] dark:to-[#302716] text-[#C27D1A] dark:text-[#FFCB66]',
-  }[theme];
+  const editorialMap: Record<typeof theme, string> = {
+    math: '/src/assets/images/cover_math_editorial_1798847455253.jpg',
+    vietnamese: '/src/assets/images/cover_vietnamese_editorial_1798847451076.jpg',
+    science: '/src/assets/images/cover_science_editorial_1798847453239.jpg',
+    english: '/src/assets/images/cover_english_editorial_1798847453429.jpg',
+    history: '/src/assets/images/hero_study_banner_1798847451433.jpg',
+  };
 
-  if (src && !failed) {
+  const resolvedSrc = src || editorialMap[theme];
+
+  if (resolvedSrc && !failed) {
     return (
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
@@ -206,20 +260,16 @@ export function CoverArtwork({
 
   return (
     <div
-      className={`w-full h-full bg-gradient-to-br ${palette} flex flex-col items-center justify-center p-4 select-none ${className}`}
+      className={`w-full h-full bg-[#EEF1FB] dark:bg-[#1D2542] flex items-center justify-center p-4 select-none ${className}`}
       role="img"
       aria-label={alt}
     >
-      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-        <rect x="8" y="10" width="40" height="36" rx="10" fill="currentColor" fillOpacity="0.16" />
-        <circle cx="22" cy="24" r="6" fill="currentColor" fillOpacity="0.45" />
-        <path d="M16 38L25 28L33 35L39 29L43 38H16Z" fill="currentColor" fillOpacity="0.6" />
-      </svg>
+      <BookOpen size={36} className="text-[#4458DC]/45" />
     </div>
   );
 }
 
-/* 4. TeacherCard */
+/* 4. TeacherCard — Compact, trustworthy editorial teacher strip */
 interface TeacherCardProps {
   teacher: Teacher;
   isFollowed: boolean;
@@ -245,15 +295,17 @@ export function TeacherCard({
 
   return (
     <div
-      className={`bg-white dark:bg-[#1A2035] border border-[#202640]/8 dark:border-white/10 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between ${
-        featured ? 'shadow-sm' : ''
+      className={`bg-white dark:bg-[#171C2F] rounded-3xl flex flex-col sm:flex-row sm:items-center gap-4 justify-between transition-colors ${
+        featured
+          ? 'p-4 sm:p-5 shadow-card border border-[#1B2138]/6 dark:border-white/8'
+          : 'p-5 shadow-card border border-[#1B2138]/6 dark:border-white/8'
       }`}
     >
-      <div className="flex items-start sm:items-center gap-4 min-w-0">
+      <div className="flex items-center gap-4 min-w-0">
         <button
           type="button"
           onClick={onOpenProfile}
-          className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl overflow-hidden shrink-0 bg-[#EFF2FA] dark:bg-[#232A45] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F63E6]"
+          className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shrink-0 bg-[#EEF1F8] dark:bg-[#202740] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4458DC]"
           aria-label={`Xem hồ sơ ${teacher.name}`}
         >
           {!imgError ? (
@@ -262,46 +314,44 @@ export function TeacherCard({
               alt={teacher.name}
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center font-display font-bold text-xl text-[#4F63E6]">
+            <div className="w-full h-full flex items-center justify-center font-display font-bold text-lg text-[#4458DC]">
               {teacher.name.slice(0, 1)}
             </div>
           )}
         </button>
 
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-medium text-[#4F63E6] dark:text-[#8190F7]">
+          <div className="text-xs font-medium text-[#5F6882] dark:text-[#A1ABC4]">
             {teacher.isPrimary ? 'Giáo viên chính' : 'Giáo viên minh họa'}
+            <span className="mx-1.5" aria-hidden="true">·</span>
+            <span>Lớp {minG}–{maxG}</span>
           </div>
           <button
             type="button"
             onClick={onOpenProfile}
-            className="font-display font-bold text-lg text-[#202640] dark:text-[#F3F5FD] hover:text-[#4F63E6] dark:hover:text-[#8190F7] transition-colors text-left cursor-pointer truncate block max-w-full"
+            className="font-display font-bold text-base sm:text-lg text-[#1B2138] dark:text-[#F2F4FC] hover:text-[#4458DC] dark:hover:text-[#8996F7] transition-colors text-left cursor-pointer truncate block max-w-full mt-0.5"
           >
             {teacher.name}
           </button>
-          <div className="text-sm text-[#687089] dark:text-[#A5AEC8] mt-0.5 flex flex-wrap items-center gap-x-1.5">
-            <span>{subjectNames}</span>
-            <span aria-hidden="true">·</span>
-            <span>
-              Lớp {minG}–{maxG}
-            </span>
+          <div className="text-xs sm:text-sm text-[#5F6882] dark:text-[#A1ABC4] mt-0.5 truncate">
+            {subjectNames}
           </div>
           {!featured && (
-            <p className="text-sm text-[#687089] dark:text-[#A5AEC8] mt-1.5 line-clamp-2 leading-relaxed">
+            <p className="text-sm text-[#5F6882] dark:text-[#A1ABC4] mt-1.5 line-clamp-2 leading-relaxed">
               {teacher.bio}
             </p>
           )}
         </div>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0 sm:flex-col sm:items-end lg:flex-row">
+      <div className="flex items-center gap-2 shrink-0">
         <button
           type="button"
           onClick={onOpenProfile}
-          className="min-h-[44px] px-4 rounded-2xl text-sm font-semibold text-[#202640] dark:text-[#F3F5FD] bg-[#EFF2FA] dark:bg-[#232A45] hover:bg-[#E2E7F7] dark:hover:bg-[#2D3659] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="min-h-[42px] px-4 rounded-xl text-sm font-semibold text-[#1B2138] dark:text-[#F2F4FC] bg-[#EEF1F8] dark:bg-[#232B47] hover:bg-[#E2E7F5] dark:hover:bg-[#2B3557] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           Xem hồ sơ
         </button>
@@ -309,10 +359,10 @@ export function TeacherCard({
           type="button"
           onClick={onToggleFollow}
           aria-pressed={isFollowed}
-          className={`min-h-[44px] px-4 rounded-2xl text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+          className={`min-h-[42px] px-4 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             isFollowed
-              ? 'bg-[#22A99A]/15 text-[#177A6F] dark:text-[#4AD6C6] hover:bg-[#22A99A]/25'
-              : 'bg-[#4F63E6] text-white hover:bg-[#3F52D6]'
+              ? 'bg-[#1E9C8E]/12 text-[#157D72] dark:text-[#5DD4C6] hover:bg-[#1E9C8E]/20'
+              : 'bg-[#4458DC] text-white hover:bg-[#3548C9]'
           }`}
         >
           {isFollowed ? 'Đang theo dõi' : 'Theo dõi'}
@@ -389,7 +439,7 @@ export function LessonCard({
   if (lesson.exerciseSetId) formatLabels.push('Bài tập');
 
   return (
-    <article className="bg-white dark:bg-[#1A2035] border border-[#202640]/8 dark:border-white/10 rounded-3xl overflow-hidden flex flex-col transition-all duration-150 hover:border-[#4F63E6]/35">
+    <article className="group bg-white dark:bg-[#171C2F] border border-[#1B2138]/6 dark:border-white/8 rounded-[22px] overflow-hidden flex flex-col shadow-card transition-all duration-150 hover:-translate-y-0.5 hover:border-[#4458DC]/30">
       <div
         onClick={onOpen}
         onKeyDown={(e) => {
@@ -400,14 +450,19 @@ export function LessonCard({
         }}
         role="button"
         tabIndex={0}
-        className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFF2FA] dark:bg-[#232A45] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4F63E6]"
+        className="relative aspect-[16/10] w-full overflow-hidden bg-[#EEF1F8] dark:bg-[#202740] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4458DC]"
         aria-label={`Mở bài học ${lesson.title}`}
       >
-        <CoverArtwork src={lesson.thumbnailURL} alt={lesson.title} theme={lesson.coverTheme} />
+        <CoverArtwork
+          src={lesson.thumbnailURL}
+          alt={lesson.title}
+          theme={lesson.coverTheme}
+          className="transition-transform duration-300 group-hover:scale-[1.03]"
+        />
         {lesson.visibility === ContentVisibility.GroupOnly && (
-          <div className="absolute top-3 left-3 bg-[#202640]/85 text-white text-xs font-medium px-2.5 py-1 rounded-xl flex items-center gap-1.5 backdrop-blur-sm">
+          <div className="absolute top-3 left-3 bg-[#1B2138]/85 text-white text-xs font-medium px-2.5 py-1 rounded-lg flex items-center gap-1.5 backdrop-blur-sm">
             <Lock size={12} />
-            <span>Nội dung nhóm</span>
+            <span>Nhóm riêng</span>
           </div>
         )}
       </div>
@@ -415,15 +470,30 @@ export function LessonCard({
       <div className={`${isEarly ? 'p-5' : 'p-4'} flex-1 flex flex-col justify-between gap-3`}>
         <div>
           <div className="flex items-start justify-between gap-2">
-            <button
-              type="button"
-              onClick={onOpen}
-              className={`font-display font-bold text-left text-[#202640] dark:text-[#F3F5FD] hover:text-[#4F63E6] dark:hover:text-[#8190F7] transition-colors line-clamp-2 leading-snug cursor-pointer ${
-                isEarly ? 'text-[1.1rem]' : 'text-base'
-              }`}
-            >
-              {lesson.title}
-            </button>
+            <div className="min-w-0">
+              <div className="text-xs font-medium text-[#5F6882] dark:text-[#A1ABC4] flex items-center gap-1.5 mb-1">
+                <span className="text-[#4458DC] dark:text-[#8996F7] font-semibold">
+                  {subject?.shortName}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>Lớp {lesson.gradeId}</span>
+                {formatLabels.length > 0 && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="truncate">{formatLabels.join(' · ')}</span>
+                  </>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={onOpen}
+                className={`font-display font-bold text-left text-[#1B2138] dark:text-[#F2F4FC] group-hover:text-[#4458DC] dark:group-hover:text-[#8996F7] transition-colors line-clamp-2 leading-snug cursor-pointer ${
+                  isEarly ? 'text-[1.08rem]' : 'text-[0.98rem]'
+                }`}
+              >
+                {lesson.title}
+              </button>
+            </div>
 
             <button
               type="button"
@@ -433,65 +503,47 @@ export function LessonCard({
               }}
               aria-label={isSaved ? 'Bỏ lưu bài giảng' : 'Lưu bài giảng'}
               aria-pressed={isSaved}
-              className="min-w-[44px] min-h-[44px] -mt-2 -mr-2 flex items-center justify-center rounded-xl text-[#687089] dark:text-[#A5AEC8] hover:text-[#4F63E6] dark:hover:text-[#8190F7] hover:bg-[#EFF2FA] dark:hover:bg-[#232A45] transition-colors shrink-0 cursor-pointer"
+              className="min-w-[40px] min-h-[40px] -mt-1 -mr-1.5 flex items-center justify-center rounded-xl text-[#5F6882] dark:text-[#A1ABC4] hover:text-[#4458DC] dark:hover:text-[#8996F7] hover:bg-[#EEF1F8] dark:hover:bg-[#232B47] transition-colors shrink-0 cursor-pointer"
             >
               <Bookmark
-                size={20}
-                className={isSaved ? 'fill-[#4F63E6] text-[#4F63E6] dark:fill-[#8190F7] dark:text-[#8190F7]' : ''}
+                size={19}
+                className={isSaved ? 'fill-[#4458DC] text-[#4458DC] dark:fill-[#8996F7] dark:text-[#8996F7]' : ''}
               />
             </button>
           </div>
 
-          {/* Unboxed clean metadata with typographic separators */}
-          <div className="mt-1.5 text-xs text-[#687089] dark:text-[#A5AEC8] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-            <span className="font-medium text-[#202640]/80 dark:text-[#F3F5FD]/85">
-              {teacher?.name}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>{subject?.shortName}</span>
-            <span aria-hidden="true">·</span>
-            <span>Lớp {lesson.gradeId}</span>
+          <div className="mt-2 text-xs text-[#5F6882] dark:text-[#A1ABC4]">
+            {teacher?.name}
           </div>
-
-          {formatLabels.length > 0 && (
-            <div className="mt-2 text-xs font-medium text-[#4F63E6] dark:text-[#8190F7] flex items-center gap-x-1.5">
-              {formatLabels.map((lbl, i) => (
-                <React.Fragment key={lbl}>
-                  {i > 0 && <span className="text-[#687089]/50" aria-hidden="true">·</span>}
-                  <span>{lbl}</span>
-                </React.Fragment>
-              ))}
-            </div>
-          )}
         </div>
 
-        <div className="pt-2 border-t border-[#202640]/6 dark:border-white/8 flex items-center justify-between gap-3">
+        <div className="pt-3 border-t border-[#1B2138]/6 dark:border-white/8 flex items-center justify-between gap-3">
           {status === 'completed' ? (
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#177A6F] dark:text-[#4AD6C6]">
-              <CheckCircle2 size={16} />
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#157D72] dark:text-[#5DD4C6]">
+              <CheckCircle2 size={15} />
               <span>Đã hoàn thành</span>
             </div>
           ) : status === 'in_progress' && progress ? (
             <div className="flex-1">
               <ProgressIndicator
-                value={progress.videoProgress > 0 ? progress.videoProgress : 0.5}
+                value={progress.videoProgress > 0 ? progress.videoProgress : 0.45}
                 label="Đang học"
               />
             </div>
           ) : (
-            <span className="text-xs text-[#687089] dark:text-[#A5AEC8]">
-              {lesson.durationLabel ? `Khoảng ${lesson.durationLabel}` : 'Tài liệu đọc'}
+            <span className="text-xs text-[#5F6882] dark:text-[#A1ABC4] tabular-nums">
+              {lesson.durationLabel ? `${lesson.durationLabel}` : 'Tài liệu đọc'}
             </span>
           )}
 
           <button
             type="button"
             onClick={onOpen}
-            className={`font-semibold text-sm text-[#4F63E6] dark:text-[#8190F7] hover:underline whitespace-nowrap shrink-0 cursor-pointer ${
-              isEarly ? 'min-h-[44px] px-3 bg-[#4F63E6]/10 rounded-xl' : ''
+            className={`font-semibold text-sm text-[#4458DC] dark:text-[#8996F7] hover:underline whitespace-nowrap shrink-0 cursor-pointer ${
+              isEarly ? 'min-h-[40px] px-3.5 bg-[#4458DC]/10 rounded-xl no-underline hover:bg-[#4458DC]/15' : ''
             }`}
           >
-            {status === 'in_progress' ? 'Học tiếp' : isEarly ? 'Xem bài' : 'Mở bài'}
+            {status === 'in_progress' ? 'Học tiếp' : isEarly ? 'Xem bài' : 'Vào học'}
           </button>
         </div>
       </div>

@@ -16,12 +16,15 @@ import {
 } from '../models/types';
 
 export const ASSETS = {
-  teacherPrimary: '/src/assets/images/teacher_lan_avatar_1798816965118.jpg',
+  teacherPrimary: '/src/assets/images/teacher_lan_portrait_1798847451140.jpg',
   teacherMathScience: '/src/assets/images/teacher_minh_avatar_1798816964343.jpg',
   teacherLanguageArts: '/src/assets/images/teacher_huong_avatar_1798816965840.jpg',
-  onboardingHero: '/src/assets/images/onboarding_welcome_hero_1798816965507.jpg',
-  courseMath: '/src/assets/images/course_math_cover_1798816964904.jpg',
-  courseVietnamese: '/src/assets/images/course_vietnamese_cover_1798816966474.jpg',
+  onboardingHero: '/src/assets/images/hero_study_banner_1798847451433.jpg',
+  heroStudyDesk: '/src/assets/images/hero_study_banner_1798847451433.jpg',
+  courseMath: '/src/assets/images/cover_math_editorial_1798847455253.jpg',
+  courseVietnamese: '/src/assets/images/cover_vietnamese_editorial_1798847451076.jpg',
+  courseScience: '/src/assets/images/cover_science_editorial_1798847453239.jpg',
+  courseEnglish: '/src/assets/images/cover_english_editorial_1798847453429.jpg',
 };
 
 export const GRADES: Grade[] = [

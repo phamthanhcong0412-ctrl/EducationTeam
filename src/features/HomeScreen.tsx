@@ -1,95 +1,122 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowRight, BookOpenCheck, Play, Search, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Bookmark, ChevronDown, ChevronRight, Play, Search, WifiOff } from 'lucide-react';
 import { useAppState } from '../state/AppStateContext';
-import { LESSONS, SUBJECTS, TEACHERS } from '../data/mockCatalog';
+import { COURSES, GRADES, LESSONS, OUTLINES, SUBJECTS, TEACHERS } from '../data/mockCatalog';
 import { filterLessons, getLessonStatus } from '../data/domainLogic';
-import { GradeBand, NetworkSimulationMode, getGradeBand } from '../models/types';
-import { StudentAvatar } from '../components/StudentAvatar';
+import { NetworkSimulationMode, OutlineFormat } from '../models/types';
+import { ErrorStateView } from '../components/DesignSystem';
 import {
-  AudioGuideButton,
-  ErrorStateView,
-  GradeSelector,
-  LessonCard,
-  LoadingSkeleton,
-  PrimaryButton,
-  ProgressIndicator,
-  SubjectCard,
-  TeacherCard,
-} from '../components/DesignSystem';
-import { speakLessonGuide, stopLessonGuide } from '../services/speechGuide';
+  SubjectInkIllustration,
+  getInitials,
+  getSubjectPalette,
+} from '../components/StitchIllustrations';
 
 export function HomeScreen() {
   const {
     state,
     setGrade,
+    setActiveTab,
     pushRoute,
     openExploreWithFilter,
     toggleSaveLesson,
-    toggleFollowTeacher,
     updateSettings,
   } = useAppState();
 
   const [searchInput, setSearchInput] = useState('');
+  const [gradeMenuOpen, setGradeMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(state.settings.networkMode === NetworkSimulationMode.Slow);
-  const [speaking, setSpeaking] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
 
   const gradeId = state.profile.gradeId;
-  const gradeBand = getGradeBand(gradeId);
-  const isEarly = gradeBand === GradeBand.Early;
-  const isUpper = gradeBand === GradeBand.Upper;
 
   useEffect(() => {
     if (state.settings.networkMode === NetworkSimulationMode.Slow) {
       setIsLoading(true);
-      const t = setTimeout(() => setIsLoading(false), 900);
+      const t = setTimeout(() => setIsLoading(false), 700);
       return () => clearTimeout(t);
     }
     setIsLoading(false);
   }, [state.settings.networkMode, gradeId]);
 
-  useEffect(() => () => stopLessonGuide(), []);
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setGradeMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   const primaryTeacher = TEACHERS.find((t) => t.isPrimary) || TEACHERS[0];
   const accessibleAll = filterLessons(LESSONS, state.joinedGroupIds, {});
   const gradeLessons = filterLessons(LESSONS, state.joinedGroupIds, { gradeId });
   const gradeSubjects = SUBJECTS.filter((s) => s.gradeIds.includes(gradeId));
 
-  // "Tiếp tục học" ONLY appears when there is at least one in-progress lesson
+  // Prioritize the most recently studied in-progress lesson across history.
   const inProgressEntries = Object.values(state.progressMap)
     .filter((p) => getLessonStatus(p) === 'in_progress')
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
 
-  const continueLesson = inProgressEntries
+  const continueItem = inProgressEntries
     .map((entry) => ({
       progress: entry,
       lesson: accessibleAll.find((l) => l.id === entry.lessonId),
     }))
     .find((item) => Boolean(item.lesson));
 
-  const quickPracticeLesson =
-    gradeLessons.find((l) => Boolean(l.exerciseSetId)) ||
-    accessibleAll.find((l) => Boolean(l.exerciseSetId));
+  const heroLesson = continueItem?.lesson ?? gradeLessons[0] ?? null;
+  const isContinuing = Boolean(continueItem?.lesson);
+  const heroSubject = heroLesson ? SUBJECTS.find((s) => s.id === heroLesson.subjectId) : undefined;
+  const heroTeacher = heroLesson
+    ? TEACHERS.find((t) => t.id === heroLesson.teacherId)
+    : primaryTeacher;
+  const heroCourse = heroLesson
+    ? COURSES.find((c) => c.id === heroLesson.courseId)
+    : COURSES.find((c) => c.gradeId === gradeId);
+
+  const heroCourseLessons = heroCourse
+    ? accessibleAll.filter((l) => l.courseId === heroCourse.id)
+    : [];
+  const heroCompletedCount = heroCourseLessons.filter(
+    (l) => state.progressMap[l.id]?.isCompleted
+  ).length;
+  const heroProgressRatio =
+    heroCourseLessons.length > 0 ? heroCompletedCount / heroCourseLessons.length : 0;
+
+  // Live filtering matching Stitch TrangChu.html
+  const query = searchInput.trim().toLowerCase();
+  const visibleSubjects = gradeSubjects.filter((sub) => {
+    if (!query) return true;
+    return (
+      sub.name.toLowerCase().includes(query) ||
+      sub.shortName.toLowerCase().includes(query)
+    );
+  });
+
+  const visibleLessons = gradeLessons.filter((lesson) => {
+    if (!query) return true;
+    const sub = SUBJECTS.find((s) => s.id === lesson.subjectId)?.name.toLowerCase() || '';
+    const tea = TEACHERS.find((t) => t.id === lesson.teacherId)?.name.toLowerCase() || '';
+    return (
+      lesson.title.toLowerCase().includes(query) ||
+      sub.includes(query) ||
+      tea.includes(query)
+    );
+  });
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    openExploreWithFilter({ query: searchInput, gradeId, segment: 'lessons' });
-  };
-
-  const handleAudioWelcome = () => {
-    if (speaking) {
-      stopLessonGuide();
-      setSpeaking(false);
-      return;
+    if (query) {
+      openExploreWithFilter({ query: searchInput, gradeId, segment: 'lessons' });
     }
-    const text = `Chào ${state.profile.displayName}! Con đang ở Lớp ${gradeId}. Hôm nay con hãy chọn một môn học hoặc bấm Xem bài để học cùng cô Lan nhé.`;
-    speakLessonGuide(text, state.settings.soundEnabled, setSpeaking);
   };
 
   if (state.settings.networkMode === NetworkSimulationMode.Error) {
     return (
       <div className="py-10">
         <ErrorStateView
-          description="Máy chủ bài giảng tạm thời phản hồi chậm. Hãy kiểm tra lại hoặc thử tải lại trang chủ."
+          description="Máy chủ bài giảng tạm thời phản hồi chậm. Hãy thử tải lại trang chủ."
           onRetry={() => updateSettings({ networkMode: NetworkSimulationMode.Normal })}
         />
       </div>
@@ -97,256 +124,345 @@ export function HomeScreen() {
   }
 
   return (
-    <div className="space-y-8 pb-6">
-      {/* 1. Greeting & Avatar + Grade Switcher */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <StudentAvatar avatarId={state.profile.avatarId} size={isEarly ? 56 : 48} />
-            <div>
-              <p className="text-sm text-[#687089] dark:text-[#A5AEC8]">
-                {isEarly ? 'Chào con yêu,' : isUpper ? 'Chào mừng trở lại,' : 'Chào con,'}
-              </p>
-              <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#202640] dark:text-[#F3F5FD] leading-tight">
-                {state.profile.displayName}
-              </h1>
-            </div>
+    <div className="flex flex-col gap-7">
+      {/* 1. Compact Header: Initials Avatar + Greeting + Grade Dropdown Pill */}
+      <header className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => setActiveTab('profile')}
+            aria-label={`Hồ sơ học sinh ${state.profile.displayName}`}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5B7B8] text-[#27293F] font-display font-bold text-[13px] shrink-0 transition-transform active:scale-95 cursor-pointer"
+          >
+            {getInitials(state.profile.displayName)}
+          </button>
+          <div className="flex flex-col min-w-0">
+            <span className="text-[13px] font-medium text-[#5A5D72] dark:text-[#A7ABBE] leading-tight">
+              Chào {state.profile.displayName},
+            </span>
+            <span className="font-display font-bold text-[17px] text-[#27293F] dark:text-[#F4F4F8] leading-snug truncate">
+              Chúc buổi sáng vui
+            </span>
           </div>
+        </div>
 
-          {isEarly && (
-            <AudioGuideButton
-              speaking={speaking}
-              onClick={handleAudioWelcome}
-              label="Nghe cô hướng dẫn"
+        <div ref={menuRef} className="relative shrink-0">
+          <button
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={gradeMenuOpen}
+            onClick={() => setGradeMenuOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F2F4] dark:bg-[#23263B] border border-[#E6E6EB] dark:border-white/10 px-3.5 py-2 font-display font-semibold text-[13px] text-[#27293F] dark:text-[#F4F4F8] hover:bg-[#E8E8EC] dark:hover:bg-[#2E324C] transition-colors cursor-pointer min-h-[40px]"
+          >
+            <span>Lớp {gradeId}</span>
+            <ChevronDown
+              size={16}
+              className={`text-[#5A5D72] dark:text-[#A7ABBE] transition-transform ${
+                gradeMenuOpen ? 'rotate-180' : ''
+              }`}
             />
+          </button>
+
+          {gradeMenuOpen && (
+            <ul
+              role="listbox"
+              aria-label="Chọn lớp học"
+              className="absolute right-0 mt-2 w-32 rounded-[14px] bg-white dark:bg-[#1C1F33] border border-[#E6E6EB] dark:border-white/10 p-1.5 z-30 shadow-lg flex flex-col gap-0.5"
+            >
+              {GRADES.map((g) => {
+                const active = g.id === gradeId;
+                return (
+                  <li key={g.id}>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={active}
+                      onClick={() => {
+                        setGrade(g.id);
+                        setGradeMenuOpen(false);
+                      }}
+                      className={`w-full text-left px-3 py-2 rounded-[8px] text-[14px] transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#FCECEE] dark:bg-[#34252C] text-[#27293F] dark:text-[#F5B7B8] font-semibold'
+                          : 'text-[#27293F] dark:text-[#F4F4F8] hover:bg-[#F2F2F4] dark:hover:bg-[#23263B]'
+                      }`}
+                    >
+                      {g.label}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
+      </header>
 
-        {/* Grade Chip Switcher (preserves saved items & history) */}
-        <div className="space-y-2">
-          <div className="text-xs font-medium text-[#687089] dark:text-[#A5AEC8]">
-            Khối lớp hiện tại — chạm để đổi lớp nhanh
-          </div>
-          <GradeSelector selectedGradeId={gradeId} onSelect={setGrade} compact />
-        </div>
+      {/* 2. Big Display Headline + Clean Search Bar */}
+      <section className="flex flex-col gap-4">
+        <h1 className="font-display font-extrabold text-[28px] sm:text-[34px] leading-[1.2] tracking-[-0.02em] text-[#27293F] dark:text-[#F4F4F8]">
+          Hôm nay mình học gì?
+        </h1>
+
+        <form
+          role="search"
+          onSubmit={handleSearchSubmit}
+          className="flex items-center gap-3 rounded-[12px] bg-[#F2F2F4] dark:bg-[#23263B] px-4 py-3 transition-colors focus-within:bg-[#E8E8EC] dark:focus-within:bg-[#2E324C]"
+        >
+          <Search size={17} className="text-[#5A5D72] dark:text-[#A7ABBE] shrink-0" />
+          <input
+            type="search"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            aria-label="Tìm bài học hoặc môn học"
+            placeholder="Tìm bài học, môn học, tên cô..."
+            className="w-full bg-transparent border-0 p-0 text-[14px] text-[#27293F] dark:text-[#F4F4F8] placeholder:text-[#5A5D72] dark:placeholder:text-[#A7ABBE] focus:outline-none focus:ring-0"
+          />
+        </form>
       </section>
 
-      {/* 2. Search Bar */}
-      <form onSubmit={handleSearchSubmit} className="relative">
-        <Search
-          size={20}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-[#687089] dark:text-[#A5AEC8] pointer-events-none"
-        />
-        <input
-          type="search"
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-          placeholder={
-            isEarly
-              ? 'Tìm bài học của lớp con...'
-              : 'Tìm bài giảng, chương học hoặc tên thầy cô...'
-          }
-          aria-label="Tìm kiếm bài giảng"
-          className="w-full min-h-[52px] pl-12 pr-28 rounded-2xl bg-white dark:bg-[#1A2035] border border-[#202640]/10 dark:border-white/10 text-[#202640] dark:text-[#F3F5FD] placeholder:text-[#687089] focus:outline-none focus:ring-2 focus:ring-[#4F63E6]"
-        />
-        <button
-          type="submit"
-          className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[40px] px-4 rounded-xl bg-[#4F63E6] hover:bg-[#3F52D6] text-white text-sm font-semibold cursor-pointer transition-colors"
-        >
-          Tìm bài
-        </button>
-      </form>
-
       {state.settings.networkMode === NetworkSimulationMode.Offline && (
-        <div className="bg-[#FFCB66]/25 dark:bg-[#FFCB66]/15 border border-[#FFCB66]/50 rounded-2xl p-4 text-sm text-[#202640] dark:text-[#FFE3A6]">
-          Đang ở chế độ ngoại tuyến. Con vẫn có thể mở lại các tài liệu PDF đã tải trong mục Thư viện.
+        <div className="rounded-[12px] bg-[#FEF8D4] dark:bg-[#312E1F] px-4 py-3 text-[13px] text-[#27293F] dark:text-[#F9E368] flex items-center gap-2.5">
+          <WifiOff size={16} className="shrink-0" />
+          <span>Đang ngoại tuyến — con vẫn mở được bài và PDF đã lưu trong Thư viện.</span>
         </div>
       )}
 
-      {/* 3. Continue Learning (STRICTLY rendered only when progress exists) */}
-      {continueLesson && continueLesson.lesson && (
-        <section aria-labelledby="continue-heading">
+      {/* 3. Featured Ink Navy Card: Học tiếp cùng cô (or Gợi ý hôm nay) */}
+      {heroLesson && (
+        <section aria-labelledby="continue-heading" className="flex flex-col gap-3">
           <h2
             id="continue-heading"
-            className="font-display font-bold text-lg sm:text-xl text-[#202640] dark:text-[#F3F5FD] mb-3"
+            className="font-display font-bold text-[17px] text-[#27293F] dark:text-[#F4F4F8]"
           >
-            Tiếp tục học
+            {isContinuing ? 'Học tiếp cùng cô' : 'Bài gợi ý hôm nay'}
           </h2>
-          <div className="bg-white dark:bg-[#1A2035] border border-[#4F63E6]/25 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-2 flex-1 min-w-0">
-              <div className="text-xs font-medium text-[#4F63E6] dark:text-[#8190F7]">
-                Lớp {continueLesson.lesson.gradeId} · Đang học dở
+
+          <div className="rounded-[18px] bg-[#27293F] dark:bg-[#1D2036] border border-transparent dark:border-white/10 text-white p-5 flex flex-col gap-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-col gap-1 min-w-0">
+                <span className="text-[12px] font-semibold text-[#F5B7B8]">
+                  {heroSubject?.name || 'Bài giảng'} · Lớp {heroLesson.gradeId}
+                </span>
+                <h3 className="font-display font-bold text-[20px] leading-[1.3] text-white">
+                  {heroLesson.title}
+                </h3>
+                {heroTeacher && (
+                  <span className="text-[14px] text-[#D4D4DC]">{heroTeacher.name}</span>
+                )}
               </div>
-              <h3 className="font-display font-bold text-lg text-[#202640] dark:text-[#F3F5FD] leading-snug">
-                {continueLesson.lesson.title}
-              </h3>
-              <div className="max-w-md pt-1">
-                <ProgressIndicator
-                  value={
-                    continueLesson.progress.videoProgress > 0
-                      ? continueLesson.progress.videoProgress
-                      : 0.45
-                  }
-                  label="Tiến độ xem & luyện tập"
-                />
-              </div>
+
+              {heroTeacher && (
+                <button
+                  type="button"
+                  onClick={() => pushRoute({ screen: 'teacher', teacherId: heroTeacher.id })}
+                  aria-label={`Xem hồ sơ ${heroTeacher.name}`}
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5B7B8] text-[#27293F] font-display font-bold text-[13px] shrink-0 cursor-pointer transition-transform active:scale-95"
+                >
+                  {getInitials(heroTeacher.name)}
+                </button>
+              )}
             </div>
-            <PrimaryButton
-              gradeBand={gradeBand}
-              onClick={() =>
-                pushRoute({ screen: 'lesson', lessonId: continueLesson.lesson!.id })
-              }
-            >
-              <Play size={18} />
-              <span>Học tiếp</span>
-            </PrimaryButton>
+
+            {heroCourseLessons.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between text-[12px]">
+                  <span className="text-[#D4D4DC]">Tiến độ bộ bài</span>
+                  <span className="text-white font-semibold tabular-nums">
+                    {heroCompletedCount} / {heroCourseLessons.length} bài
+                  </span>
+                </div>
+                <div className="w-full h-2 rounded-full bg-[#5A5D72]/70 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#8DE2B8] transition-all duration-300"
+                    style={{
+                      width: `${Math.max(isContinuing ? 15 : 0, Math.round(heroProgressRatio * 100))}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="flex items-center justify-between gap-3 pt-1">
+              {heroCourse ? (
+                <button
+                  type="button"
+                  onClick={() => pushRoute({ screen: 'course', courseId: heroCourse.id })}
+                  className="font-display font-semibold text-[13px] text-[#D4D4DC] underline underline-offset-4 hover:text-white transition-colors cursor-pointer min-h-[40px]"
+                >
+                  Xem bộ bài
+                </button>
+              ) : (
+                <span />
+              )}
+
+              <button
+                type="button"
+                onClick={() => pushRoute({ screen: 'lesson', lessonId: heroLesson.id })}
+                className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#F5B7B8] text-[#27293F] px-5 py-2.5 font-display font-bold text-[15px] min-h-[44px] transition-transform active:scale-[0.98] hover:bg-[#F7C6C7] cursor-pointer"
+              >
+                <Play size={15} className="fill-current" />
+                <span>{isContinuing ? 'Học tiếp' : 'Bắt đầu học'}</span>
+              </button>
+            </div>
           </div>
         </section>
       )}
 
-      {/* 4. Primary Teacher Card (Cô Lan) */}
-      <section aria-labelledby="teacher-heading">
-        <div className="flex items-center justify-between mb-3">
+      {/* 4. Subjects Grid — Pastel tiles with white ink-illustration box */}
+      <section aria-labelledby="subjects-heading" className="flex flex-col gap-3">
+        <div className="flex items-baseline justify-between">
           <h2
-            id="teacher-heading"
-            className="font-display font-bold text-lg sm:text-xl text-[#202640] dark:text-[#F3F5FD]"
+            id="subjects-heading"
+            className="font-display font-bold text-[17px] text-[#27293F] dark:text-[#F4F4F8]"
           >
-            Học cùng cô giáo chính
+            Các môn học
           </h2>
-          <button
-            type="button"
-            onClick={() => openExploreWithFilter({ segment: 'teachers' })}
-            className="text-sm font-semibold text-[#4F63E6] dark:text-[#8190F7] hover:underline cursor-pointer min-h-[44px] inline-flex items-center"
-          >
-            Xem thầy cô khác
-          </button>
+          <span className="text-[12px] font-semibold text-[#5A5D72] dark:text-[#A7ABBE]">
+            Chương trình Lớp {gradeId}
+          </span>
         </div>
-        <TeacherCard
-          teacher={primaryTeacher}
-          featured
-          isFollowed={state.followedTeacherIds.includes(primaryTeacher.id)}
-          onToggleFollow={() => toggleFollowTeacher(primaryTeacher.id)}
-          onOpenProfile={() => pushRoute({ screen: 'teacher', teacherId: primaryTeacher.id })}
-        />
-      </section>
 
-      {/* 5. Subject Grid adapted for current Grade */}
-      <section aria-labelledby="subjects-heading">
-        <h2
-          id="subjects-heading"
-          className="font-display font-bold text-lg sm:text-xl text-[#202640] dark:text-[#F3F5FD] mb-3"
-        >
-          Môn học Lớp {gradeId}
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
-          {gradeSubjects.map((sub) => {
-            const count = gradeLessons.filter((l) => l.subjectId === sub.id).length;
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-stretch">
+          {visibleSubjects.map((sub) => {
+            const palette = getSubjectPalette(sub.id);
+            const lessonCount = gradeLessons.filter((l) => l.subjectId === sub.id).length;
+            const courseForSubject = COURSES.find(
+              (c) => c.gradeId === gradeId && c.subjectId === sub.id
+            );
             return (
-              <SubjectCard
+              <button
                 key={sub.id}
-                subject={sub}
-                lessonCount={count}
-                gradeBand={gradeBand}
-                onClick={() =>
-                  openExploreWithFilter({ gradeId, subjectId: sub.id, segment: 'lessons' })
-                }
-              />
+                type="button"
+                onClick={() => {
+                  if (courseForSubject) {
+                    pushRoute({ screen: 'course', courseId: courseForSubject.id });
+                  } else {
+                    openExploreWithFilter({ gradeId, subjectId: sub.id, segment: 'lessons' });
+                  }
+                }}
+                className={`text-left rounded-[18px] ${palette.bg} ${palette.darkBg} p-4 flex flex-col justify-between gap-4 min-h-[128px] transition-transform active:scale-[0.98] cursor-pointer`}
+              >
+                <div className="w-12 h-12 rounded-[12px] bg-white flex items-center justify-center shrink-0">
+                  <SubjectInkIllustration subjectId={sub.id} className="w-8 h-8" />
+                </div>
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <span className="font-display font-bold text-[17px] leading-snug text-[#27293F] dark:text-[#F4F4F8] truncate">
+                    {sub.name}
+                  </span>
+                  <span className="text-[12px] font-semibold text-[#5A5D72] dark:text-[#A7ABBE] tabular-nums">
+                    {lessonCount > 0 ? `${lessonCount} bài giảng` : 'Đang cập nhật'}
+                  </span>
+                </div>
+              </button>
             );
           })}
         </div>
       </section>
 
-      {/* 6. New Lessons from Teachers for current Grade */}
-      <section aria-labelledby="new-lessons-heading">
-        <div className="flex items-center justify-between mb-3">
+      {/* 5. Bài mới của cô — Clean hairline vertical list matching Stitch */}
+      <section aria-labelledby="new-lessons-heading" className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
           <h2
             id="new-lessons-heading"
-            className="font-display font-bold text-lg sm:text-xl text-[#202640] dark:text-[#F3F5FD]"
+            className="font-display font-bold text-[17px] text-[#27293F] dark:text-[#F4F4F8]"
           >
-            Bài mới của cô (Lớp {gradeId})
+            Bài mới của cô
           </h2>
           <button
             type="button"
             onClick={() => openExploreWithFilter({ gradeId, segment: 'lessons' })}
-            className="text-sm font-semibold text-[#4F63E6] dark:text-[#8190F7] hover:underline cursor-pointer min-h-[44px] inline-flex items-center gap-1"
+            className="text-[13px] font-semibold text-[#5A5D72] dark:text-[#A7ABBE] hover:text-[#27293F] dark:hover:text-white cursor-pointer min-h-[36px]"
           >
-            <span>Xem tất cả</span>
-            <ArrowRight size={15} />
+            Xem tất cả
           </button>
         </div>
 
         {isLoading ? (
-          <LoadingSkeleton count={3} />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {gradeLessons.map((lesson) => (
-              <LessonCard
-                key={lesson.id}
-                lesson={lesson}
-                progress={state.progressMap[lesson.id]}
-                isSaved={state.savedLessonIds.includes(lesson.id)}
-                gradeBand={gradeBand}
-                onOpen={() => pushRoute({ screen: 'lesson', lessonId: lesson.id })}
-                onToggleSave={() => toggleSaveLesson(lesson.id)}
-              />
+          <div className="divide-y divide-[#E6E6EB] dark:divide-white/10 animate-pulse">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="flex items-center gap-3.5 py-3.5">
+                <div className="w-14 h-14 rounded-[12px] bg-[#F2F2F4] dark:bg-[#23263B] shrink-0" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-4 bg-[#F2F2F4] dark:bg-[#23263B] rounded w-2/3" />
+                  <div className="h-3 bg-[#F2F2F4] dark:bg-[#23263B] rounded w-1/2" />
+                </div>
+              </div>
             ))}
           </div>
-        )}
-      </section>
+        ) : visibleLessons.length === 0 ? (
+          <p className="text-[14px] text-[#5A5D72] dark:text-[#A7ABBE] py-5">
+            Chưa tìm thấy bài học phù hợp. Con thử gõ từ khóa khác hoặc đổi khối lớp nhé.
+          </p>
+        ) : (
+          <ul className="divide-y divide-[#E6E6EB] dark:divide-white/10">
+            {visibleLessons.map((lesson) => {
+              const palette = getSubjectPalette(lesson.subjectId);
+              const subject = SUBJECTS.find((s) => s.id === lesson.subjectId);
+              const teacher = TEACHERS.find((t) => t.id === lesson.teacherId);
+              const outline = lesson.outlineId ? OUTLINES[lesson.outlineId] : undefined;
+              const isSaved = state.savedLessonIds.includes(lesson.id);
 
-      {/* 7. Quick Practice + Gentle Encouragement Card (2-column on desktop) */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
-        {quickPracticeLesson && (
-          <div className="bg-white dark:bg-[#1A2035] border border-[#202640]/8 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between gap-4">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-[#22A99A]/15 text-[#22A99A] flex items-center justify-center mb-3">
-                <BookOpenCheck size={22} />
-              </div>
-              <h2 className="font-display font-bold text-lg text-[#202640] dark:text-[#F3F5FD]">
-                Luyện tập nhanh
-              </h2>
-              <p className="text-sm text-[#687089] dark:text-[#A5AEC8] mt-1 leading-relaxed">
-                Ôn lại kiến thức với vài câu hỏi ngắn từ bài “{quickPracticeLesson.title}”. Không tính giờ, sai được thử lại kèm gợi ý.
-              </p>
-            </div>
-            <div>
-              <PrimaryButton
-                variant="secondary"
-                gradeBand={gradeBand}
-                onClick={() =>
-                  pushRoute({ screen: 'exercise', lessonId: quickPracticeLesson.id })
-                }
-              >
-                <span>Luyện tập</span>
-                <ArrowRight size={18} />
-              </PrimaryButton>
-            </div>
-          </div>
-        )}
+              const kindLabel =
+                lesson.youtubeStatus !== 'none'
+                  ? 'Video'
+                  : outline && outline.format !== OutlineFormat.None
+                  ? 'Trang đọc'
+                  : lesson.exerciseSetId
+                  ? 'Luyện tập'
+                  : 'Bài học';
 
-        {/* Gentle, non-pressuring encouragement card (less mascot-like for Grade 5-6) */}
-        <div className="bg-[#FFF9EA] dark:bg-[#2A251A] border border-[#FFCB66]/45 dark:border-[#FFCB66]/25 rounded-3xl p-6 flex flex-col justify-between gap-4">
-          <div>
-            <div className="w-11 h-11 rounded-2xl bg-[#FFCB66]/40 text-[#9B6106] dark:text-[#FFCB66] flex items-center justify-center mb-3">
-              <Sparkles size={22} />
-            </div>
-            <h2 className="font-display font-bold text-lg text-[#202640] dark:text-[#F3F5FD]">
-              {isUpper
-                ? 'Học đều đặn theo nhịp của riêng em'
-                : isEarly
-                ? 'Mỗi ngày học một chút thật vui'
-                : 'Cứ học chậm rãi và chắc chắn nhé'}
-            </h2>
-            <p className="text-sm text-[#575E78] dark:text-[#D1C9B8] mt-1.5 leading-relaxed">
-              {isUpper
-                ? 'Đọc kỹ đề cương, tự kiểm tra bằng bài luyện tập và đánh dấu hoàn thành khi em đã thực sự nắm vững bài.'
-                : 'Con không cần vội vàng hay thi đua điểm số. Xem xong bài nào, con cứ bấm lưu hoặc làm vài câu luyện tập cùng cô nhé.'}
-            </p>
-          </div>
-          <div className="text-xs font-medium text-[#8C5A08] dark:text-[#F5BF53]">
-            Nội dung mẫu minh họa cho lớp 1–6 · Không quảng cáo
-          </div>
-        </div>
+              return (
+                <li key={lesson.id} className="flex items-center gap-2 py-3.5">
+                  <button
+                    type="button"
+                    onClick={() => pushRoute({ screen: 'lesson', lessonId: lesson.id })}
+                    className="flex items-center gap-3.5 min-w-0 flex-1 text-left hover:opacity-80 transition-opacity cursor-pointer"
+                  >
+                    <div
+                      className={`w-14 h-14 rounded-[12px] ${palette.bg} ${palette.darkBg} flex items-center justify-center shrink-0`}
+                    >
+                      <SubjectInkIllustration subjectId={lesson.subjectId} className="w-8 h-8" />
+                    </div>
+                    <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+                      <span className="font-display font-bold text-[17px] leading-snug text-[#27293F] dark:text-[#F4F4F8] line-clamp-1">
+                        {lesson.title}
+                      </span>
+                      <span className="text-[14px] text-[#5A5D72] dark:text-[#A7ABBE] truncate">
+                        {teacher?.name} · {subject?.name}
+                      </span>
+                      <span className="text-[12px] font-semibold text-[#27293F] dark:text-[#F5B7B8]">
+                        {kindLabel}
+                        {lesson.durationLabel ? ` · ${lesson.durationLabel}` : ''}
+                      </span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleSaveLesson(lesson.id)}
+                    aria-label={isSaved ? 'Bỏ lưu bài' : 'Lưu bài'}
+                    aria-pressed={isSaved}
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#5A5D72] dark:text-[#A7ABBE] hover:bg-[#F2F2F4] dark:hover:bg-[#23263B] shrink-0 cursor-pointer"
+                  >
+                    <Bookmark
+                      size={17}
+                      className={isSaved ? 'fill-[#27293F] text-[#27293F] dark:fill-[#F5B7B8] dark:text-[#F5B7B8]' : ''}
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-label={`Mở ${lesson.title}`}
+                    onClick={() => pushRoute({ screen: 'lesson', lessonId: lesson.id })}
+                    className="p-1 text-[#5A5D72] dark:text-[#A7ABBE] shrink-0 cursor-pointer"
+                  >
+                    <ChevronRight size={17} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
     </div>
   );

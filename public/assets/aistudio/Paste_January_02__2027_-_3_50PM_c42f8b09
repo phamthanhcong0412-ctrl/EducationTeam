@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết bài học — Lớp Học Nhỏ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4439d2a32eded2de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-tint': '#E3F7ED',
+        'warm-sand': '#FEF8D4',
+        'lavender-tint': '#E6F5FA',
+        'sage-tint': '#FCECEE',
+        'blush-pink': '#F5B7B8',
+        'butter-yellow': '#F9E368',
+        'sky-pastel': '#AEE0ED',
+        'coral-accent': '#F26D5B',
+        'success': '#246B58',
+        'warning': '#847030',
+        'error': '#BA1A1A',
+        'light-primary': '#27293F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCECEE',
+        'light-on-primary-container': '#27293F',
+        'light-secondary': '#F5B7B8',
+        'light-on-secondary': '#27293F',
+        'light-secondary-container': '#FEF8D4',
+        'light-on-secondary-container': '#27293F',
+        'light-tertiary': '#8DE2B8',
+        'light-on-tertiary': '#27293F',
+        'light-tertiary-container': '#E3F7ED',
+        'light-on-tertiary-container': '#27293F',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#27293F',
+        'light-surface-container-low': '#F2F2F4',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E8E8EC',
+        'light-on-surface-variant': '#5A5D72',
+        'light-outline': '#D4D4DC',
+        'light-outline-variant': '#E6E6EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Thanh điều hướng trên cùng -->
+    <header class="px-page-margin pt-4 pb-3 flex items-center justify-between gap-3 border-b border-light-outline-variant bg-light-surface sticky top-0 z-20">
+      <a href="../bo-bai-giang/BoBaiGiang.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Quay lại Bộ bài giảng" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </a>
+
+      <span id="lesson-counter" data-design-text-token="label-md" class="font-headline text-label-md text-light-on-surface-variant tabular-nums">
+        Bài 03 / 05
+      </span>
+
+      <a href="../trang-chu/TrangChu.html" aria-label="Về Trang chủ" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+      </a>
+    </header>
+
+    <main class="px-page-margin py-5 flex flex-col gap-6 flex-1">
+      <!-- Video tỉ lệ 16:9 ở đầu nội dung -->
+      <section aria-label="Video bài giảng">
+        <div class="relative w-full aspect-video rounded-lg bg-light-primary-container overflow-hidden flex flex-col items-center justify-center gap-3">
+          <!-- Minh họa nét mực + mảng pastel như mẫu tham chiếu -->
+          <svg class="w-40 h-24" viewBox="0 0 160 96" fill="none" aria-hidden="true">
+            <circle cx="80" cy="48" r="38" fill="#F5B7B8" opacity="0.55"></circle>
+            <rect x="18" y="16" width="60" height="28" rx="6" fill="#FFFFFF" stroke="#27293F" stroke-width="2"></rect>
+            <line x1="48" y1="16" x2="48" y2="44" stroke="#27293F" stroke-width="2"></line>
+            <rect x="18" y="52" width="60" height="28" rx="6" fill="#8DE2B8" stroke="#27293F" stroke-width="2"></rect>
+            <line x1="33" y1="52" x2="33" y2="80" stroke="#27293F" stroke-width="2"></line>
+            <line x1="48" y1="52" x2="48" y2="80" stroke="#27293F" stroke-width="2"></line>
+            <line x1="63" y1="52" x2="63" y2="80" stroke="#27293F" stroke-width="2"></line>
+            <path d="M88 48h14M96 42l6 6-6 6" stroke="#27293F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="128" cy="48" r="18" fill="#F9E368" stroke="#27293F" stroke-width="2"></circle>
+            <path d="M122 48h12M128 42v12" stroke="#27293F" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+
+          <button id="play-video-btn" type="button" onclick="toggleVideoPlay()" class="inline-flex items-center gap-2 rounded-DEFAULT bg-light-primary text-light-on-primary px-4 py-2 font-headline text-label-md transition-transform duration-state-change active:scale-95">
+            <svg id="play-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 4.75a1.25 1.25 0 0 1 1.9-.1l10.25 6.25a1.25 1.25 0 0 1 0 2.14L7.9 19.3A1.25 1.25 0 0 1 6 18.23V4.75z"></path>
+            </svg>
+            <span id="play-label" data-design-text-token="label-md">Xem bài giảng (06:40)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tên bài và thông tin cô giáo bên dưới -->
+      <section class="flex flex-col gap-3">
+        <h1 id="lesson-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+          Phân số bằng nhau
+        </h1>
+        <div class="flex items-center gap-2.5">
+          <div data-component-id="avatar-teacher" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Cô Minh Anh" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline shrink-0">
+            <span data-design-text-token="label-sm" class="text-label-sm">MA</span>
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Cô Minh Anh · Toán lớp 4
+          </span>
+        </div>
+      </section>
+
+      <!-- Ba mục: Nội dung, Đề cương, Luyện tập -->
+      <section data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-5">
+        <div role="tablist" aria-label="Mục bài học" class="grid grid-cols-3 gap-1 p-1 rounded-DEFAULT bg-light-surface-container-low">
+          <button role="tab" id="tab-content" aria-selected="true" aria-controls="panel-content" tabindex="0" onclick="switchLessonTab(&#39;content&#39;)" class="py-2 px-2 rounded-sm bg-light-surface-container text-light-primary font-headline text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Nội dung</span>
+          </button>
+          <button role="tab" id="tab-outline" aria-selected="false" aria-controls="panel-outline" tabindex="-1" onclick="switchLessonTab(&#39;outline&#39;)" class="py-2 px-2 rounded-sm text-light-on-surface-variant font-headline text-label-md hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Đề cương</span>
+          </button>
+          <button role="tab" id="tab-practice" aria-selected="false" aria-controls="panel-practice" tabindex="-1" onclick="switchLessonTab(&#39;practice&#39;)" class="py-2 px-2 rounded-sm text-light-on-surface-variant font-headline text-label-md hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Luyện tập</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Nội dung (trình bày như một trang đọc, không bọc mọi đoạn trong card) -->
+        <div role="tabpanel" id="panel-content" aria-labelledby="tab-content" tabindex="0" class="flex flex-col gap-5">
+          <article class="flex flex-col gap-4 max-w-prose">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              1. Khi nào hai phân số bằng nhau?
+            </h2>
+            <p id="lesson-body-p1" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+              Hãy tưởng tượng mình có hai băng giấy dài bằng nhau. Băng thứ nhất chia làm 2 phần bằng nhau và tô màu 1 phần. Băng thứ hai chia làm 4 phần bằng nhau và tô màu 2 phần.
+            </p>
+            <p id="lesson-body-p2" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+              Phần được tô màu ở cả hai băng giấy có độ dài bằng nhau. Vì vậy, ta nói phân số 1/2 bằng phân số 2/4.
+            </p>
+
+            <div class="border-l-2 border-light-primary pl-4 py-1">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                <strong>Ghi nhớ:</strong> Nếu nhân cả tử số và mẫu số của một phân số với cùng một số tự nhiên khác 0, ta được một phân số mới bằng phân số đã cho.
+              </p>
+            </div>
+          </article>
+
+          <!-- File đính kèm dạng hàng, có nút mở -->
+          <div class="flex flex-col gap-2 pt-2">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Tệp đính kèm
+            </h3>
+            <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+              <li class="flex items-center justify-between gap-3 py-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-sm bg-light-surface-container-low text-light-primary inline-flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Phiếu bài tập phân số.pdf</span>
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">PDF · 420 KB</span>
+                  </div>
+                </div>
+                <button type="button" onclick="openAttachmentModal()" class="rounded-full bg-light-primary-container text-light-on-primary-container px-4 py-1.5 font-headline text-label-md hover:bg-sage-tint transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-md">Mở</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Panel 2: Đề cương -->
+        <div role="tabpanel" id="panel-outline" aria-labelledby="tab-outline" tabindex="0" hidden class="flex flex-col gap-3">
+          <ol class="divide-y divide-light-outline-variant">
+            <li class="py-3 flex items-baseline gap-3">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary tabular-nums">01</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">Quan sát hai băng giấy chia phần bằng nhau</span>
+            </li>
+            <li class="py-3 flex items-baseline gap-3">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary tabular-nums">02</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">Tính chất cơ bản của phân số (nhân và chia)</span>
+            </li>
+            <li class="py-3 flex items-baseline gap-3">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-light-primary tabular-nums">03</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">Ví dụ tìm phân số bằng nhau và bài tập tự luyện</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Panel 3: Luyện tập -->
+        <div role="tabpanel" id="panel-practice" aria-labelledby="tab-practice" tabindex="0" hidden class="flex flex-col gap-4">
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">
+            <strong>Câu 1:</strong> Phân số nào dưới đây bằng với phân số 2/3?
+          </p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="checkQuiz(this, false)" class="quiz-opt py-3 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant font-headline text-label-lg text-light-on-surface">
+              3/4
+            </button>
+            <button type="button" onclick="checkQuiz(this, true)" class="quiz-opt py-3 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant font-headline text-label-lg text-light-on-surface">
+              4/6
+            </button>
+            <button type="button" onclick="checkQuiz(this, false)" class="quiz-opt py-3 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant font-headline text-label-lg text-light-on-surface">
+              4/5
+            </button>
+            <button type="button" onclick="checkQuiz(this, false)" class="quiz-opt py-3 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant font-headline text-label-lg text-light-on-surface">
+              2/6
+            </button>
+          </div>
+          <p id="quiz-feedback" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-primary"></p>
+        </div>
+      </section>
+
+      <!-- CTA Đánh dấu đã học ở cuối nội dung + Chuyển bài trước / tiếp theo -->
+      <section class="pt-4 flex flex-col gap-4 border-t border-light-outline-variant mt-auto">
+        <button id="mark-done-btn" type="button" onclick="toggleMarkDone()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded-DEFAULT bg-light-primary text-light-on-primary px-6 py-3.5 font-headline text-label-lg transition-colors duration-state-change active:scale-[0.98]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"></path>
+          </svg>
+          <span id="mark-done-label" data-design-text-token="label-lg">Đánh dấu đã học</span>
+        </button>
+
+        <div class="flex items-center justify-between gap-3">
+          <button type="button" onclick="navigateLesson(-1)" class="inline-flex items-center gap-1.5 py-2 px-3 rounded-full bg-light-surface-container-low text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            <span data-design-text-token="label-md">Bài trước</span>
+          </button>
+
+          <button type="button" onclick="navigateLesson(1)" class="inline-flex items-center gap-1.5 py-2 px-3 rounded-full bg-light-surface-container-low text-light-on-surface font-headline text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Bài tiếp theo</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal xem trước tệp đính kèm -->
+    <div id="attachment-modal" hidden class="fixed inset-0 bg-light-on-surface/40 z-50 flex items-end justify-center p-4">
+      <div class="w-full max-w-md rounded-xl bg-light-surface-container p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Phiếu bài tập phân số.pdf</h3>
+          <button type="button" onclick="closeAttachmentModal()" aria-label="Đóng" class="w-8 h-8 rounded-full bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Bài 1: Viết 3 phân số bằng với 1/3. Bài 2: Điền số thích hợp vào ô trống để có hai phân số bằng nhau.
+        </p>
+        <button type="button" onclick="closeAttachmentModal()" class="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-headline text-label-md">
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lessons = [
+      {
+        num: 1,
+        title: 'Khái niệm phân số',
+        p1: 'Phân số dùng để chỉ một hay nhiều phần bằng nhau được lấy ra từ một đơn vị trọn vẹn.',
+        p2: 'Số viết ở trên dấu gạch ngang gọi là tử số, số viết ở dưới dấu gạch ngang gọi là mẫu số (luôn khác 0).'
+      },
+      {
+        num: 2,
+        title: 'Phân số và phép chia',
+        p1: 'Thương của phép chia số tự nhiên cho số tự nhiên khác 0 có thể viết thành một phân số.',
+        p2: 'Ví dụ: 3 chia 4 viết thành phân số 3/4, trong đó 3 là tử số và 4 là mẫu số.'
+      },
+      {
+        num: 3,
+        title: 'Phân số bằng nhau',
+        p1: 'Hãy tưởng tượng mình có hai băng giấy dài bằng nhau. Băng thứ nhất chia làm 2 phần bằng nhau và tô màu 1 phần. Băng thứ hai chia làm 4 phần bằng nhau và tô màu 2 phần.',
+        p2: 'Phần được tô màu ở cả hai băng giấy có độ dài bằng nhau. Vì vậy, ta nói phân số 1/2 bằng phân số 2/4.'
+      },
+      {
+        num: 4,
+        title: 'Rút gọn phân số',
+        p1: 'Rút gọn phân số là tìm một phân số mới bằng phân số đã cho nhưng có tử số và mẫu số bé hơn.',
+        p2: 'Ta chia cả tử số và mẫu số cho cùng một số tự nhiên lớn hơn 1 cho đến khi không chia được nữa.'
+      },
+      {
+        num: 5,
+        title: 'Ôn tập & Luyện tập',
+        p1: 'Cùng ôn lại cách đọc, viết, rút gọn và nhận biết các phân số bằng nhau qua 6 câu hỏi ngắn.',
+        p2: 'Hãy chuyển sang mục Luyện tập ở phía trên để thử sức ngay nhé.'
+      }
+    ];
+
+    let currentIdx = 2; // Bài 03 mặc định
+    let isDone = false;
+    let isPlaying = false;
+
+    function renderLesson() {
+      const item = lessons[currentIdx];
+      document.getElementById('lesson-counter').textContent = 'Bài 0' + item.num + ' / 05';
+      document.getElementById('lesson-title').textContent = item.title;
+      document.getElementById('lesson-body-p1').textContent = item.p1;
+      document.getElementById('lesson-body-p2').textContent = item.p2;
+    }
+
+    function navigateLesson(delta) {
+      const next = currentIdx + delta;
+      if (next >= 0 && next < lessons.length) {
+        currentIdx = next;
+        isDone = false;
+        updateDoneButton();
+        renderLesson();
+      }
+    }
+
+    function switchLessonTab(tabName) {
+      const tabs = ['content', 'outline', 'practice'];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        if (t === tabName) {
+          btn.setAttribute('aria-selected', 'true');
+          btn.setAttribute('tabindex', '0');
+          btn.className = 'py-2 px-2 rounded-sm bg-light-surface-container text-light-primary font-headline text-label-md transition-colors duration-state-change';
+          panel.removeAttribute('hidden');
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          btn.setAttribute('tabindex', '-1');
+          btn.className = 'py-2 px-2 rounded-sm text-light-on-surface-variant font-headline text-label-md hover:text-light-on-surface transition-colors duration-state-change';
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function toggleMarkDone() {
+      isDone = !isDone;
+      updateDoneButton();
+    }
+
+    function updateDoneButton() {
+      const btn = document.getElementById('mark-done-btn');
+      const label = document.getElementById('mark-done-label');
+      if (isDone) {
+        btn.className = 'w-full inline-flex items-center justify-center gap-2 rounded-DEFAULT bg-light-primary-container text-light-primary px-6 py-3.5 font-headline text-label-lg transition-colors duration-state-change';
+        label.textContent = 'Đã học bài này';
+      } else {
+        btn.className = 'w-full inline-flex items-center justify-center gap-2 rounded-DEFAULT bg-light-primary text-light-on-primary px-6 py-3.5 font-headline text-label-lg transition-colors duration-state-change active:scale-[0.98]';
+        label.textContent = 'Đánh dấu đã học';
+      }
+    }
+
+    function toggleVideoPlay() {
+      isPlaying = !isPlaying;
+      document.getElementById('play-label').textContent = isPlaying ? 'Đang phát bài giảng...' : 'Xem bài giảng (06:40)';
+    }
+
+    function checkQuiz(btn, isCorrect) {
+      const feedback = document.getElementById('quiz-feedback');
+      document.querySelectorAll('.quiz-opt').forEach(function (el) {
+        el.className = 'quiz-opt py-3 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant font-headline text-label-lg text-light-on-surface';
+      });
+      if (isCorrect) {
+        btn.className = 'quiz-opt py-3 px-4 rounded-md bg-light-primary-container border border-light-primary font-headline text-label-lg text-light-primary';
+        feedback.textContent = 'Chính xác! Nhân cả tử và mẫu của 2/3 với 2 ta được 4/6.';
+        feedback.className = 'font-body text-body-md text-light-primary';
+      } else {
+        btn.className = 'quiz-opt py-3 px-4 rounded-md bg-light-secondary-container border border-light-secondary font-headline text-label-lg text-light-on-secondary-container';
+        feedback.textContent = 'Chưa đúng rồi, mình thử nhân cả tử số và mẫu số của 2/3 với 2 nhé.';
+        feedback.className = 'font-body text-body-md text-warning';
+      }
+      feedback.removeAttribute('hidden');
+    }
+
+    function openAttachmentModal() {
+      document.getElementById('attachment-modal').removeAttribute('hidden');
+    }
+
+    function closeAttachmentModal() {
+      document.getElementById('attachment-modal').setAttribute('hidden', '');
+    }
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const bai = parseInt(params.get('bai'), 10);
+      if (bai >= 1 && bai <= lessons.length) {
+        currentIdx = bai - 1;
+        renderLesson();
+      }
+    } catch (e) {}
+  </script>
+
+
+</body></html>

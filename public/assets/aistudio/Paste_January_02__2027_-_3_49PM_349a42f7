@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ — Lớp Học Nhỏ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4439d2a32eded2de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-tint': '#E3F7ED',
+        'warm-sand': '#FEF8D4',
+        'lavender-tint': '#E6F5FA',
+        'sage-tint': '#FCECEE',
+        'blush-pink': '#F5B7B8',
+        'butter-yellow': '#F9E368',
+        'sky-pastel': '#AEE0ED',
+        'coral-accent': '#F26D5B',
+        'success': '#246B58',
+        'warning': '#847030',
+        'error': '#BA1A1A',
+        'light-primary': '#27293F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCECEE',
+        'light-on-primary-container': '#27293F',
+        'light-secondary': '#F5B7B8',
+        'light-on-secondary': '#27293F',
+        'light-secondary-container': '#FEF8D4',
+        'light-on-secondary-container': '#27293F',
+        'light-tertiary': '#8DE2B8',
+        'light-on-tertiary': '#27293F',
+        'light-tertiary-container': '#E3F7ED',
+        'light-on-tertiary-container': '#27293F',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#27293F',
+        'light-surface-container-low': '#F2F2F4',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E8E8EC',
+        'light-on-surface-variant': '#5A5D72',
+        'light-outline': '#D4D4DC',
+        'light-outline-variant': '#E6E6EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="px-page-margin pt-6 flex flex-col gap-section">
+      <!-- Header nhỏ: avatar, lời chào và nút chọn lớp -->
+      <header class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Hồ sơ học sinh Gia Bảo" onclick="showTabNotice(&#39;Hồ sơ của Gia Bảo — Lớp &#39; + currentGrade)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary font-headline shrink-0 transition-transform duration-state-change active:scale-95">
+            <span data-design-text-token="label-md" class="text-label-md">GB</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Chào Gia Bảo,</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Chúc buổi sáng vui</span>
+          </div>
+        </div>
+
+        <div class="relative shrink-0">
+          <button id="grade-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleGradeMenu()" class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-headline text-label-md text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high">
+            <span id="grade-label" data-design-text-token="label-md">Lớp 4</span>
+            <svg class="w-4 h-4 text-light-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </button>
+          <ul id="grade-menu" role="listbox" aria-label="Chọn lớp học" hidden class="absolute right-0 mt-2 w-32 rounded-md bg-light-surface-container border border-light-outline-variant p-1.5 z-30 flex flex-col gap-0.5">
+            <li><button type="button" onclick="selectGrade(1)" class="w-full text-left px-3 py-2 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">Lớp 1</button></li>
+            <li><button type="button" onclick="selectGrade(2)" class="w-full text-left px-3 py-2 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">Lớp 2</button></li>
+            <li><button type="button" onclick="selectGrade(3)" class="w-full text-left px-3 py-2 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">Lớp 3</button></li>
+            <li><button type="button" onclick="selectGrade(4)" class="w-full text-left px-3 py-2 rounded-sm font-body text-body-md text-light-primary bg-light-primary-container">Lớp 4</button></li>
+            <li><button type="button" onclick="selectGrade(5)" class="w-full text-left px-3 py-2 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">Lớp 5</button></li>
+            <li><button type="button" onclick="selectGrade(6)" class="w-full text-left px-3 py-2 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">Lớp 6</button></li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- Tiêu đề và ô tìm kiếm gọn -->
+      <section class="flex flex-col gap-4">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Hôm nay mình học gì?</h1>
+
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault()" class="flex items-center gap-3 rounded-DEFAULT bg-light-surface-container-low px-4 py-3 transition-colors duration-state-change focus-within:bg-light-surface-container-high">
+          <svg class="w-4 h-4 text-light-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input id="home-search" type="search" aria-label="Tìm bài học hoặc môn học" placeholder="Tìm bài học, môn học, tên cô..." oninput="filterHomeContent(this.value)" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        </form>
+      </section>
+
+      <!-- Khối nổi bật: Học tiếp cùng cô -->
+      <section aria-labelledby="continue-heading" class="flex flex-col gap-3">
+        <h2 id="continue-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+          Học tiếp cùng cô
+        </h2>
+
+        <div class="rounded-lg bg-light-primary text-light-on-primary p-5 flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">Toán học · Lớp <span id="continue-grade">4</span></span>
+              <h3 id="continue-lesson-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary text-balance">
+                Phân số bằng nhau
+              </h3>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-outline">
+                Cô Minh Anh
+              </span>
+            </div>
+
+            <!-- Avatar chữ cái cô giáo -->
+            <div data-component-id="avatar-teacher" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Cô Minh Anh" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary font-headline shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md">MA</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-outline">Tiến độ bộ bài</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary tabular-nums">3 / 5 bài</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-on-surface-variant overflow-hidden">
+              <div class="h-full w-3/5 rounded-full bg-light-tertiary"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <a href="../bo-bai-giang/BoBaiGiang.html" data-design-text-token="label-md" class="font-headline text-label-md text-light-outline underline underline-offset-4 hover:text-light-on-primary">
+              Xem bộ bài
+            </a>
+            <a href="../chi-tiet-bai-hoc/ChiTietBaiHoc.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-DEFAULT bg-light-secondary text-light-on-secondary px-5 py-2.5 font-headline text-label-lg transition-transform duration-state-change active:scale-[0.98]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 4.75a1.25 1.25 0 0 1 1.9-.1l10.25 6.25a1.25 1.25 0 0 1 0 2.14L7.9 19.3A1.25 1.25 0 0 1 6 18.23V4.75z"></path>
+              </svg>
+              <span data-design-text-token="label-lg">Học tiếp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Các môn học dạng lưới 2 cột, dùng màu nền pastel + minh họa nét mực -->
+      <section aria-labelledby="subjects-heading" class="flex flex-col gap-3">
+        <div class="flex items-baseline justify-between">
+          <h2 id="subjects-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Các môn học
+          </h2>
+          <span id="subject-grade-tag" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Chương trình Lớp 4</span>
+        </div>
+
+        <div id="subjects-grid" class="grid grid-cols-2 gap-3 items-stretch">
+          <!-- Toán học: Con số (nét mực trên nền pastel hồng) -->
+          <a href="../bo-bai-giang/BoBaiGiang.html?mon=toan" data-search="toán học phân số con số cô minh anh" class="subject-item rounded-lg bg-light-primary-container p-4 flex flex-col justify-between gap-4 min-h-32 transition-transform duration-state-change active:scale-[0.98]">
+            <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-container flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="21" cy="14" r="9" fill="#F5B7B8"></circle>
+                <rect x="6" y="7" width="11" height="11" rx="3" stroke="#27293F" stroke-width="2"></rect>
+                <path d="M11.5 10.5v4.5M10 12l1.5-1.5" stroke="#27293F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="24.5" cy="12.5" r="4.5" stroke="#27293F" stroke-width="2"></circle>
+                <path d="M21 26h9M25.5 21.5v9" stroke="#27293F" stroke-width="2" stroke-linecap="round"></path>
+                <rect x="6" y="21" width="11" height="9" rx="2.5" fill="#F9E368" stroke="#27293F" stroke-width="2"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Toán học</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">12 bộ bài</span>
+            </div>
+          </a>
+
+          <!-- Tiếng Việt: Sách (nét mực trên nền pastel vàng bơ) -->
+          <a href="../bo-bai-giang/BoBaiGiang.html?mon=tieng-viet" data-search="tiếng việt đọc hiểu sách cô lan hương" class="subject-item rounded-lg bg-light-secondary-container p-4 flex flex-col justify-between gap-4 min-h-32 transition-transform duration-state-change active:scale-[0.98]">
+            <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-container flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="22" cy="16" r="9" fill="#F9E368"></circle>
+                <path d="M7 9.5C7 8.4 7.9 7.5 9 7.5h7c1.1 0 2 .9 2 2v19c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v-19z" fill="#FFFFFF" stroke="#27293F" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M29 9.5c0-1.1-.9-2-2-2h-7c-1.1 0-2 .9-2 2v19c0-1.1.9-2 2-2h7c1.1 0 2 .9 2 2v-19z" fill="#8DE2B8" stroke="#27293F" stroke-width="2" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Tiếng Việt</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">10 bộ bài</span>
+            </div>
+          </a>
+
+          <!-- Khoa học: Hình học (nét mực trên nền pastel bạc hà) -->
+          <a href="../bo-bai-giang/BoBaiGiang.html?mon=khoa-hoc" data-search="khoa học tự nhiên hình học cô thu hà" class="subject-item rounded-lg bg-light-tertiary-container p-4 flex flex-col justify-between gap-4 min-h-32 transition-transform duration-state-change active:scale-[0.98]">
+            <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-container flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="15" cy="18" r="9" fill="#8DE2B8"></circle>
+                <polygon points="18,7 29,26 7,26" fill="#FFFFFF" stroke="#27293F" stroke-width="2" stroke-linejoin="round"></polygon>
+                <circle cx="25" cy="12" r="4.5" fill="#F5B7B8" stroke="#27293F" stroke-width="2"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Khoa học</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">8 bộ bài</span>
+            </div>
+          </a>
+
+          <!-- Tập viết & Mỹ thuật: Bút (nét mực trên nền pastel xanh trời) -->
+          <a href="../bo-bai-giang/BoBaiGiang.html?mon=tap-viet" data-search="tập viết mỹ thuật bút thầy đức" class="subject-item rounded-lg bg-lavender-tint p-4 flex flex-col justify-between gap-4 min-h-32 transition-transform duration-state-change active:scale-[0.98]">
+            <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-container flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="20" cy="18" r="9" fill="#AEE0ED"></circle>
+                <path d="M23.5 7.5l5 5L13 28l-6.5 1.5L8 23 23.5 7.5z" fill="#F9E368" stroke="#27293F" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M20 11l5 5" stroke="#27293F" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Tập viết</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">6 bộ bài</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Bài mới của cô: dạng danh sách dọc, thumbnail minh họa bên trái, tên bài & thông tin bên phải -->
+      <section aria-labelledby="new-lessons-heading" class="flex flex-col gap-2">
+        <h2 id="new-lessons-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+          Bài mới của cô
+        </h2>
+
+        <ul id="new-lessons-list" class="divide-y divide-light-outline-variant">
+          <li data-search="rút gọn phân số cô minh anh toán" class="lesson-row">
+            <a href="../chi-tiet-bai-hoc/ChiTietBaiHoc.html" class="flex items-center gap-3.5 py-3.5 transition-opacity duration-state-change hover:opacity-80">
+              <div class="w-14 h-14 rounded-DEFAULT bg-light-primary-container flex items-center justify-center shrink-0">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="22" cy="14" r="8" fill="#F5B7B8"></circle>
+                  <circle cx="12" cy="12" r="4" fill="#FFFFFF" stroke="#27293F" stroke-width="2"></circle>
+                  <path d="M21 12h8M21 24h8M10 24h4" stroke="#27293F" stroke-width="2" stroke-linecap="round"></path>
+                  <rect x="8" y="20" width="8" height="8" rx="2" fill="#F9E368" stroke="#27293F" stroke-width="2"></rect>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Rút gọn phân số</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cô Minh Anh · Toán học</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">Video · 9 phút</span>
+              </div>
+              <svg class="w-4 h-4 text-light-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </a>
+          </li>
+
+          <li data-search="tả cây bàng sân trường cô lan hương tiếng việt" class="lesson-row">
+            <a href="../chi-tiet-bai-hoc/ChiTietBaiHoc.html" class="flex items-center gap-3.5 py-3.5 transition-opacity duration-state-change hover:opacity-80">
+              <div class="w-14 h-14 rounded-DEFAULT bg-light-secondary-container flex items-center justify-center shrink-0">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="21" cy="17" r="8" fill="#F9E368"></circle>
+                  <path d="M8 9h9c1 0 1 1 1 2v16c0-1-1-2-2-2H8V9z" fill="#FFFFFF" stroke="#27293F" stroke-width="2" stroke-linejoin="round"></path>
+                  <path d="M28 9h-9c-1 0-1 1-1 2v16c0-1 1-2 2-2h8V9z" fill="#8DE2B8" stroke="#27293F" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Tả cây bàng sân trường</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cô Lan Hương · Tiếng Việt</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Trang đọc · 6 phút</span>
+              </div>
+              <svg class="w-4 h-4 text-light-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </a>
+          </li>
+
+          <li data-search="vòng tuần hoàn của nước cô thu hà khoa học" class="lesson-row">
+            <a href="../chi-tiet-bai-hoc/ChiTietBaiHoc.html" class="flex items-center gap-3.5 py-3.5 transition-opacity duration-state-change hover:opacity-80">
+              <div class="w-14 h-14 rounded-DEFAULT bg-light-tertiary-container flex items-center justify-center shrink-0">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="15" cy="18" r="8" fill="#8DE2B8"></circle>
+                  <polygon points="18,8 28,25 8,25" fill="#FFFFFF" stroke="#27293F" stroke-width="2" stroke-linejoin="round"></polygon>
+                  <circle cx="24" cy="12" r="3.5" fill="#F5B7B8" stroke="#27293F" stroke-width="2"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Vòng tuần hoàn của nước</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cô Thu Hà · Khoa học</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Video · 7 phút</span>
+              </div>
+              <svg class="w-4 h-4 text-light-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+
+        <p id="search-empty" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant py-4">
+          Chưa tìm thấy bài học phù hợp. Thử gõ từ khóa khác nhé.
+        </p>
+      </section>
+    </main>
+
+    <!-- Thông báo nhẹ khi chạm các tab chưa triển khai trong phạm vi 3 màn hình -->
+    <div id="tab-toast" role="status" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 max-w-xs w-11/12 rounded-full bg-light-on-surface text-light-surface px-4 py-2.5 text-center font-body text-label-md z-40"></div>
+
+    <!-- Thanh tab: Trang chủ, Khám phá, Thư viện, Cá nhân -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container border-t border-light-outline-variant px-4 py-2.5 z-30">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="TrangChu.html" aria-current="page" class="flex flex-col items-center gap-1 text-light-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 0 0 1.061 1.06l8.69-8.69Z"></path>
+              <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.43Z"></path>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Trang chủ</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" onclick="showTabNotice(&#39;Mục Khám phá sẽ mở ở giai đoạn tiếp theo&#39;)" class="w-full flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5"></polygon>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Khám phá</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" onclick="showTabNotice(&#39;Mục Thư viện sẽ mở ở giai đoạn tiếp theo&#39;)" class="w-full flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Thư viện</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" onclick="showTabNotice(&#39;Mục Cá nhân sẽ mở ở giai đoạn tiếp theo&#39;)" class="w-full flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"></path>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Cá nhân</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    let currentGrade = 4;
+    let toastTimer = null;
+
+    function toggleGradeMenu() {
+      const menu = document.getElementById('grade-menu');
+      const btn = document.getElementById('grade-picker-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function selectGrade(grade) {
+      currentGrade = grade;
+      document.getElementById('grade-label').textContent = 'Lớp ' + grade;
+      document.getElementById('continue-grade').textContent = String(grade);
+      document.getElementById('subject-grade-tag').textContent = 'Chương trình Lớp ' + grade;
+      document.getElementById('grade-menu').setAttribute('hidden', '');
+      document.getElementById('grade-picker-btn').setAttribute('aria-expanded', 'false');
+      try {
+        sessionStorage.setItem('lophocnho_grade', String(grade));
+      } catch (e) {}
+    }
+
+    function filterHomeContent(query) {
+      const q = query.trim().toLowerCase();
+      const subjects = document.querySelectorAll('.subject-item');
+      const lessons = document.querySelectorAll('.lesson-row');
+      let visibleCount = 0;
+
+      subjects.forEach(function (el) {
+        const text = (el.getAttribute('data-search') || '').toLowerCase();
+        const match = !q || text.indexOf(q) !== -1;
+        if (match) {
+          el.removeAttribute('hidden');
+          visibleCount++;
+        } else {
+          el.setAttribute('hidden', '');
+        }
+      });
+
+      lessons.forEach(function (el) {
+        const text = (el.getAttribute('data-search') || '').toLowerCase();
+        const match = !q || text.indexOf(q) !== -1;
+        if (match) {
+          el.removeAttribute('hidden');
+          visibleCount++;
+        } else {
+          el.setAttribute('hidden', '');
+        }
+      });
+
+      const emptyEl = document.getElementById('search-empty');
+      if (visibleCount === 0) {
+        emptyEl.removeAttribute('hidden');
+      } else {
+        emptyEl.setAttribute('hidden', '');
+      }
+    }
+
+    function showTabNotice(msg) {
+      const toast = document.getElementById('tab-toast');
+      toast.textContent = msg;
+      toast.removeAttribute('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.setAttribute('hidden', '');
+      }, 2200);
+    }
+
+    document.addEventListener('click', function (e) {
+      const menu = document.getElementById('grade-menu');
+      const btn = document.getElementById('grade-picker-btn');
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+
+
+</body></html>
